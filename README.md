@@ -70,7 +70,7 @@ A batch's verdict:
 | 40-batch test day, 6 planted wastes | Band caught 6/6 with 0 false alarms; a fixed 215 kWh limit caught 1/6 |
 | 50 test days, 2,000 batches, 300 planted | Band 297/300 (99%), 2 false alarms; fixed limit 58/300 (19%), 44 false alarms |
 | 8-week trial, weeks 1–4 baseline, 5–8 live | 452.7 → 411.3 kWh per good tonne: 9.2% ± 1.1% (G14 fractional savings uncertainty 12%, limit 50%); rejection, output and soak guardrails held |
-| Replay day, 8 idle holds, 15 changeovers | 20-min hooter: 183 → 65 kWh idle, 118 kWh saved, 0 alarms on normal changeovers. A 5-min hooter saves 152 kWh but sounds 8 times a day on normal changeovers |
+| Replay day, 8 idle holds, 16 changeovers | 20-min hooter: 183 → 65 kWh idle, 118 kWh saved, 0 alarms on normal changeovers. A 5-min hooter saves 152 kWh but sounds 8 times a day on normal changeovers |
 | 12-week health series, heater fault from week 8 | Phase-imbalance alert in week 9; F2 insulation drift alert in week 10 |
 
 ### Validation kit (independent physics-based plant, 681 batches)
