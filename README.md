@@ -94,12 +94,13 @@ Read this before quoting numbers.
 ## Hardware
 
 Each furnace heater draws about 167 A per phase at full power (120 kW, 415 V). That is above the PowerTag Energy F160's 160 A range, so heater feeders use the **PowerTag Energy M250** (for Compact NSX 100–250 A breakers). The rest of the hardware:
+- **PowerTag Energy M250 3P (LV434020) ×2:** heater feeders, ₹43,906 MRP each.
 - **PowerTag Energy F160:** tempering furnace.
 - **PowerTag Energy M63:** auxiliaries.
 - **EcoStruxure Panel Server Advanced (PAS800L).**
 - A Modbus relay for the hooter, an IP65 touch terminal and a 4G router.
 
-`INSTALL_COST_RS` in `config.py` still prices the heater feeders with F160s. Replace it with the M250 list price from the Schneider India price list; each ₹10,000 adds about 0.2 months to the payback.
+Installed cost is ₹4,06,043 at MRP (itemised in `config.py`). The M250 price is the MRP on an Indian distributor listing (ElectriHub, December 2026). The same listing sells it at ₹26,344, 40% below MRP, which would bring payback from 7.6 to 6.9 months. Each ₹10,000 of installed cost adds about 0.2 months.
 
 Register addresses in `config/modbus_map.example.yaml` are left blank on purpose: they come from the Panel Server register table for the installed firmware.
 

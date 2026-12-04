@@ -45,6 +45,7 @@ section.view{display:none}section.view.on{display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .kpi b{display:block;font:600 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+#pK .kpi b{font-size:clamp(18px,1.9vw,24px)}
 .kpi span{color:var(--mute);font-size:13px}
 .kpi.g b{color:var(--green)}.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amber)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
@@ -217,14 +218,14 @@ footer{color:var(--mute);font-size:13px;padding:18px max(4vw,16px) 30px;border-t
 </section>
 
 <section class="view" id="v-payback">
-  <div class="lead"><div><h2>Payback for your line</h2><p>Defaults are the reference line and the simulated saving above. Change any input. The installed cost still prices the heater feeders with PowerTag F160; they need the PowerTag M250, whose list price is to be confirmed (each ₹10,000 adds about 0.2 months).</p></div></div>
+  <div class="lead"><div><h2>Payback for your line</h2><p>Defaults are the reference line and the simulated saving above. Change any input. Installed cost is at MRP, including two PowerTag Energy M250 for the heater feeders at ₹43,906 each. At the 40% dealer discount seen on Indian listings, payback drops to about 6.9 months.</p></div></div>
   <div class="grid2e">
     <div class="card"><div class="form">
       <label>Good output, t/yr<input type="number" id="pT" value="3000" step="100"></label>
       <label>Baseline SEC, kWh/t<input type="number" id="pS" value="450" step="5"></label>
       <label>SEC reduction, %<input type="number" id="pR" value="9" step="0.5"></label>
       <label>Tariff, ₹/kWh<input type="number" id="pF" value="6" step="0.1"></label>
-      <label>Installed cost, ₹ <span class="small">(heater-meter price to confirm)</span><input type="number" id="pI" value="381563" step="1000"></label>
+      <label>Installed cost, ₹ <span class="small">(at MRP)</span><input type="number" id="pI" value="406043" step="1000"></label>
       <label>Running cost, ₹/yr<input type="number" id="pC" value="102000" step="1000"></label>
       <label>Grid factor, tCO₂/MWh<input type="number" id="pG" value="0.675" step="0.005"></label>
       <label>Business model<select id="pM"><option value="buy">Buy + subscribe</option><option value="share">Savings share, ₹0 upfront</option></select></label>

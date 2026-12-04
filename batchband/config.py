@@ -86,8 +86,12 @@ FIXED_LIMIT_KWH = 215           # a plain meter alarm set near the 95th percenti
 # ---- Economics -----------------------------------------------------------
 TARIFF_RS_PER_KWH = 6.0         # PSERC FY2026-27 LS industrial, rounded
 GRID_TCO2_PER_MWH = 0.675       # CEA CO2 baseline database v22.0
-INSTALL_COST_RS = 381_563       # Schneider India MRP + estimates (deck slide 8). PLACEHOLDER: priced with
-                                # PowerTag F160s on the heater feeders; replace with the M250 list price
-                                # from the Schneider India price list. Each ₹10,000 adds about 0.2 months
-                                # to the payback.
+INSTALL_COST_RS = 406_043       # Bill of materials at MRP (deck slide 8):
+                                #   PowerTag Energy M250 3P (LV434020), heater feeders F1, F2: 2 x 43,906
+                                #     (MRP, ElectriHub listing, Dec 2026; sells at about 26,344 after a 40% discount)
+                                #   PowerTag Energy F160 3P (A9MEM1580), tempering furnace: 1 x 31,666
+                                #   PowerTag Energy M63 3P (A9MEM1540), auxiliaries: 3 x 23,624
+                                #   EcoStruxure Panel Server Advanced PAS800L: 84,693
+                                #   Thermocouple transmitters, scale link, scale, tablet, relay and hooter,
+                                #   4G router, installation and commissioning: 131,000 (estimates)
 RUNNING_COST_RS_PER_YEAR = 102_000
