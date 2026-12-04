@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchBand fake plant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's plant log, read by judges and by the team
+   IDEA the shift supervisor's control-room screen for one day of the furnace line
+   PICTURE one day drawn as three aligned strips: furnace activity, heater power, furnace temperature
+   COLOUR white ground, BatchBand deep green band, leaf and mustard series, signal yellow for planted waste
+   TYPE Inter Tight 700 for titles and figures + Inter for text
+   LAYOUT green band with title and figures; full-width day strip; batches and weeks side by side; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e4ece6);--muted:light-dark(#56645b,#9db0a4);--rule:light-dark(#dde5df,#25332a);--panel:light-dark(#f3f7f2,#152019);--band:light-dark(#1e5631,#123420);--bandink:#ffffff;--bandmuted:#cfe3d4;--f1:light-dark(#1e5631,#86cf9a);--f2:light-dark(#4f9c3f,#b7dd7a);--t1:light-dark(#8a6500,#e3b84a);--aux:light-dark(#8b958f,#77847b);--waste:#f2c12e;--wasteink:#4a3a00;--soak:light-dark(#1e5631,#5fb37a);--heat:light-dark(#9cc7a5,#2f6b43);--cut:light-dark(#c9d0cb,#3a453e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig-n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top p{color:var(--bandmuted)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:4px 24px;margin-top:22px;border-top:1px solid #ffffff33;padding-top:16px}
+.fig-n{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.1;white-space:nowrap}
+.fig-l{font-size:14px;color:var(--bandmuted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 14px}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--f1)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--waste);outline-offset:2px}
+.day{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:22px;min-width:12ch}
+.key{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:600}
+.key input{width:22px;height:22px;accent-color:var(--f1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.fig{position:relative;height:520px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.readout{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;white-space:nowrap;display:none}
+.note{font-size:14px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.tags{white-space:normal;min-width:9em}
+tr.flagged td{background:color-mix(in srgb,var(--waste) 18%,transparent)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--waste);color:var(--wasteink);margin-right:4px}
+.k{display:none}
+body.showkey .k{display:revert}
+.how{background:var(--panel)}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px 32px}
+.how h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 6px}
+.how ul{margin:0;padding-left:18px;font-size:15px}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{height:470px}.key{margin-left:0}.day{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>The fake plant: eight weeks of a heat-treatment line, minute by minute</h1>
+    <p>A simulated two-furnace fastener shop that produces exactly the data BatchBand would receive from Schneider PowerTag sensors and a Panel Server. Hidden inside it are idle furnaces, over-soaks, half-empty baskets and a failing heater, with an answer key BatchBand never sees. <a href="tests.html" style="color:#fff">See how BatchBand scored against it →</a></p>
+    <div class="figs" id="figs"><div><div class="fig-n">Running…</div><div class="fig-l">simulating 80,640 minutes</div></div></div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <div class="controls">
+        <button id="prev" aria-label="Previous day">&larr;</button>
+        <select id="daysel" aria-label="Choose a day"></select>
+        <button id="next" aria-label="Next day">&rarr;</button>
+        <span class="day" id="dayname"></span>
+        <label class="key"><input type="checkbox" id="showkey"> Show the answer key</label>
+      </div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="One day of furnace activity, heater power and temperature"></svg><div class="readout" id="readout"></div></div>
+      <div class="legend" id="legend"></div>
+      <p class="note" id="daynote"></p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap cols">
+      <div>
+        <h2>Batches loaded this day</h2>
+        <p class="note">From the scale and the operator's tap. With the answer key on, the true product and any planted waste appear.</p>
+        <div class="scroll"><table id="batches"></table></div>
+      </div>
+      <div>
+        <h2>Energy per good tonne, by week</h2>
+        <p class="note">From PowerTag energy counters and QC-passed weighings. Weeks 5–8 run a lighter product mix, so raw figures are not a fair comparison.</p>
+        <div class="scroll"><table id="weeks"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band how">
+    <div class="wrap">
+      <h2>How the fake plant works</h2>
+      <p>Each furnace is a heated mass that loses heat to the room, more when its door is open, and passes heat into a steel load. A temperature controller drives the heaters up to their limit. The plant writes two separate records: what the sensors see, and the answer key.</p>
+      <div class="how-grid">
+        <div><h3>What BatchBand receives</h3><ul><li>Power, energy and phase currents for six circuits, every minute</li><li>Furnace temperatures and door switches</li><li>Scale weighings, operator SKU taps, QC results</li></ul></div>
+        <div><h3>What is planted</h3><ul><li>Furnaces held hot and empty (no load ready, shift handovers, material waits)</li><li>Soaks left past the standard; doors open too long; half-empty baskets</li><li>Agitators left on over Sunday; one furnace kept hot over a weekend</li><li>A heater element failing on F1; worn insulation on F2</li></ul></div>
+        <div><h3>What makes it realistic</h3><ul><li>Power cuts, missing sensor readings, missed and wrong SKU taps</li><li>Monday warm-ups, some first loads before full temperature</li><li>Ambient falling from about 30 °C to 21 °C over the eight weeks</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="band">
+    <div class="wrap">
+      <p>All data is simulated (seed <span id="seed"></span>). Download the sensor log as CSV from the <code>data/</code> folder of the repository; the answer key sits in <code>data/answer_key/</code>.</p>
+    </div>
+  </footer>
+</main>
+<script type="module" src="src/ui/viewer.js"></script>
+</body>
+</html>

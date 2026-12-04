@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchBand test report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's test log, read by judges in a hurry and by the team
+   IDEA a test certificate: every claim carries the standard it was measured against and a pass mark set beforehand
+   PICTURE the scorecard first, then two charts that carry the story (savings; a heater dying), then every line of evidence
+   COLOUR white ground, BatchBand deep green band; series green + blue (validated light/dark); status chips with words
+   TYPE Inter Tight 700 for titles and figures + Inter for text
+   LAYOUT green band with figures; two charts side by side; tests as rows that stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e4ece6);--muted:light-dark(#56645b,#9db0a4);--rule:light-dark(#dde5df,#25332a);--panel:light-dark(#f3f7f2,#152019);--band:light-dark(#1e5631,#123420);--bandink:#ffffff;--bandmuted:#cfe3d4;
+  --s1:light-dark(#2f7d3a,#3f9a52);--s2:light-dark(#2a78d6,#3987e5);--grid:light-dark(#e6ebe7,#223027);
+  --good:light-dark(#e3f1e5,#173a22);--goodink:light-dark(#1d5a2b,#9ad8a8);--bad:light-dark(#fbe3df,#4a1d17);--badink:light-dark(#9b2a1b,#f3a99c);--lim:light-dark(#fbf0cf,#3d3313);--limink:light-dark(#6b5200,#e8c766)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig-n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:inherit}
+code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:5px}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top p{color:var(--bandmuted)}
+.top a{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:6px 24px;margin-top:22px;border-top:1px solid #ffffff33;padding-top:16px}
+.fig-n{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.1;white-space:nowrap}
+.fig-l{font-size:14px;color:var(--bandmuted)}
+.lede{font-size:15px;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.chart{position:relative;height:300px;margin-top:8px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin:6px 0 0}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.45;white-space:nowrap;display:none;z-index:2}
+.tip b{font-weight:600}
+.take{font-size:15px;margin:10px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.filters button{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible{outline:3px solid #f2c12e;outline-offset:2px}
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1.25fr) minmax(0,1fr) 8.5em;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:start}
+.row .id{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:17px}
+.row .res{font-size:15px;margin:2px 0 0}
+.row .std{font-size:13.5px;color:var(--muted);line-height:1.45}
+.row .std b{color:var(--ink);font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.pass{background:var(--good);color:var(--goodink)}
+.chip.fail{background:var(--bad);color:var(--badink)}
+.chip.lim{background:var(--lim);color:var(--limink)}
+.before{font-size:14.5px;margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--badink);background:var(--bad);border-radius:0 8px 8px 0;max-width:72ch}
+.before b{font-weight:600}
+.whyfix{display:grid;gap:8px;margin:10px 0 2px;max-width:76ch}
+.why,.fix{font-size:14.5px;line-height:1.5;padding:9px 13px;border-radius:0 8px 8px 0}
+.why{border-left:3px solid var(--badink);background:var(--bad)}
+.fix{border-left:3px solid var(--goodink);background:var(--good)}
+.why b,.fix b{display:block;font-weight:600;margin-bottom:2px}
+.fix ul{margin:0;padding-left:0;list-style:none}
+.fix li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.tag.done{background:var(--goodink);color:var(--bg)}
+.tag.next{background:var(--limink);color:var(--bg)}
+.group{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.panel{background:var(--panel)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px 32px}
+.how ul{margin:0;padding-left:18px;font-size:15px}
+.how li{margin:0 0 4px}
+.sources{font-size:14.5px;padding-left:18px}
+.sources li{margin:0 0 4px}
+footer{font-size:14px;color:var(--muted)}
+.status{font-size:15px;color:var(--muted)}
+@media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.6em minmax(0,1fr) auto}.row .std{grid-column:2/4}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.row .id{grid-column:1/2}.row .main{grid-column:1/3}.row .std{grid-column:1/3}.row .out{grid-row:1;grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>BatchBand, tested: published standards, real plant data, a known answer key, and 37 ways to break it</h1>
+    <p>BatchBand ran on eight weeks of the <a href="index.html">fake plant</a>. It saw only what a real shop would give it: PowerTag readings, thermocouples, door switches, scale tickets and SKU taps. Every result below is scored against the plant's hidden answer key. Each pass mark was set before the run, and the failures are reported as found.</p>
+    <div class="figs" id="figs"><div><div class="fig-n">Loading…</div><div class="fig-l">reading results/results.json</div></div></div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap charts">
+      <div>
+        <h2>Acting on the alerts cut energy per tonne by about a tenth</h2>
+        <p class="lede">kWh per good tonne, same plant and same random seed, with and without operators acting on alerts from week 5.</p>
+        <div class="chart" id="secChart" role="img" aria-label="Weekly specific energy with and without BatchBand"></div>
+        <div class="legend" id="secLegend"></div>
+        <p class="take" id="secTake"></p>
+      </div>
+      <div>
+        <h2>The failing heater showed up days before the parts did</h2>
+        <p class="lede">Daily phase-current unbalance on each hardening furnace (NEMA definition). F1 loses output on one phase from day 35.</p>
+        <div class="chart" id="phaseChart" role="img" aria-label="Daily phase current unbalance for F1 and F2"></div>
+        <div class="legend" id="phaseLegend"></div>
+        <p class="take" id="phaseTake"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band panel">
+    <div class="wrap">
+      <h2>Tests against published standards</h2>
+      <p class="lede">Every failure carries <b>why it failed</b> and <b>how to correct it</b>; <span class="tag done">Done</span> means already in the code and re-tested, <span class="tag next">Next</span> is the recommended step for the pilot. Parts A–C test BatchBand against published methods. Part E checks the fake plant against real plant data. Part F adds a second round of standards. Each row gives the method, the pass mark and what happened; every failure says why.</p>
+      <div class="filters" role="group" aria-label="Filter tests">
+        <button aria-pressed="true" data-f="all">All</button>
+        <button aria-pressed="false" data-f="A">A · Detection and models</button>
+        <button aria-pressed="false" data-f="B">B · Savings</button>
+        <button aria-pressed="false" data-f="C">C · Other plants</button>
+        <button aria-pressed="false" data-f="E">E · Realism</button>
+        <button aria-pressed="false" data-f="F">F · More standards</button>
+        <button aria-pressed="false" data-f="fail">Failures only</button>
+      </div>
+      <div class="rows" id="tests"><p class="status">Loading…</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Failure scenarios: what happens when things go wrong</h2>
+      <p class="lede">Part D. Faults injected into the data, or into how the plant and people behave. The expected outcome was written down before each run. <b>Caught</b>: BatchBand should raise a flag. <b>Quiet</b>: it must not false-alarm. <b>Limit</b>: a known weakness, run to measure the damage. D26–D37 come from published standards. Where the first engine failed, the row shows what went wrong, why, and the result after the fix; both versions are re-run every time.</p>
+      <div class="rows" id="scen"><p class="status">Loading…</p></div>
+    </div>
+  </section>
+
+  <section class="band panel">
+    <div class="wrap how">
+      <div>
+        <h3>What was tested</h3>
+        <ul>
+          <li>The BatchBand engine (<code>src/engine/</code>) reads the observed stream minute by minute, as it would live.</li>
+          <li>The answer key (<code>plant.truth</code>) is used only for scoring, never by the engine.</li>
+          <li>Part B runs the plant twice with the same seed: once with operators acting on alerts (85 % of the time, 2–8 min late), once without. The difference is the true saving.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Re-run it</h3>
+        <ul>
+          <li><code>node tools/run-tests.mjs</code>: the full programme, about two minutes; writes <code>results/</code>.</li>
+          <li><code>npm test</code>: 36 fast checks (21 on the plant, 15 on the engine).</li>
+          <li>Fault types live in <code>src/testkit/faults.js</code>; add your own.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where the pass marks come from</h3>
+        <ul class="sources">
+          <li>ASHRAE Guideline 14: CV(RMSE) and NMBE limits; savings must be stated within ±50 % at 68 % confidence (<a href="https://rmi.org/wp-content/uploads/2017/09/Franconi_September-2017.pdf">ASHRAE Journal, 2017</a>)</li>
+          <li>Numenta Anomaly Benchmark scoring and application profiles (<a href="https://github.com/numenta/NAB">NAB</a>, <a href="https://arxiv.org/abs/1510.03336">Lavin &amp; Ahmad 2015</a>, <a href="https://arxiv.org/abs/1608.04585">profile weights</a>)</li>
+          <li>NEMA MG-1 unbalance definition; IEC 61557-12 meter class; Type K thermocouple tolerance (IEC 60584 / ASTM E230); ISO 50006 energy performance indicators; AIAG CQI-9 heat-treat process monitoring</li>
+          <li>EEMUA 191 / ISA-18.2 alarm-rate benchmarks (<a href="https://d1-live.emerson.com/documents/automation/article-alarm-management-by-numbers-deltav-en-38292.pdf">Emerson summary</a>); EN 50160 supply voltage; NAMUR NE43 transmitter signal levels (<a href="https://infosys.beckhoff.com/content/1033/el31xx/4009211275.html">Beckhoff</a>)</li>
+          <li>Range-based precision and recall (<a href="https://arxiv.org/abs/1803.03639">Tatbul et al., NeurIPS 2018</a>); savings-uncertainty coverage (<a href="https://eta-publications.lbl.gov/publications/evaluation-methods-assess-uncertainty">Touzani et al., LBNL 2019</a>)</li>
+          <li>Real plant data: Chalmers heat-treatment energy audit (<a href="https://publications.lib.chalmers.se/records/fulltext/159604.pdf">PDF</a>); JST Consultancy kWh/kg targets (<a href="https://www.jstconsultancy.cz/do-we-know-how-much-energy-we-need-for-heat-treatment/?lang=en">article</a>)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band"><div class="wrap" id="foot">BatchBand prototype · Sigma Squad · Yuva Yodha Energy Tech Hackathon 2026</div></footer>
+
+<script>
+const pct = x => x == null ? '–' : (100 * x).toFixed(1) + ' %';
+const $ = s => document.querySelector(s);
+const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- line chart with crosshair tooltip ----------
+function lineChart(el, { xs, series, fmtX, fmtY, yMin, yMax, refs = [], marks = [], xLabel }) {
+  const tip = document.createElement('div'); tip.className = 'tip'; el.appendChild(tip);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); el.appendChild(svg);
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight, m = { l: 46, r: 14, t: 14, b: 34 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const x0 = xs[0], x1 = xs[xs.length - 1];
+    const X = x => m.l + (x - x0) / (x1 - x0) * iw, Y = y => m.t + (1 - (y - yMin) / (yMax - yMin)) * ih;
+    let s = '';
+    const ticks = []; const step = niceStep((yMax - yMin) / 5);
+    for (let v = Math.ceil(yMin / step) * step; v <= yMax + 1e-9; v += step) ticks.push(v);
+    for (const v of ticks) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmtY(v)}</text>`;
+    const xt = niceXs(xs, iw);
+    for (const x of xt) s += `<text x="${X(x)}" y="${H - 12}" text-anchor="middle">${fmtX(x)}</text>`;
+    for (const mk of marks) s += `<line x1="${X(mk.x)}" x2="${X(mk.x)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--muted)" stroke-width="1"/><text x="${X(mk.x) + (mk.left ? -6 : 6)}" y="${m.t + 12 + (mk.row || 0) * 16}" text-anchor="${mk.left ? 'end' : 'start'}">${esc(mk.label)}</text>`;
+    for (const r of refs) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(r.y)}" y2="${Y(r.y)}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="0"/><text x="${m.l + 6}" y="${Y(r.y) - 6}" style="fill:var(--ink)">${esc(r.label)}</text>`;
+    for (const se of series) {
+      const pts = se.values.map((v, k) => v == null ? null : [X(xs[k]), Y(v)]);
+      let d = '', pen = false;
+      for (const p of pts) { if (!p) { pen = false; continue; } d += (pen ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); pen = true; }
+      s += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const last = pts.filter(Boolean).at(-1);
+      if (last) s += `<circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="${se.color}" stroke="var(--bg)" stroke-width="2"/>`;
+    }
+    s += `<line id="xh" y1="${m.t}" y2="${m.t + ih}" stroke="var(--muted)" stroke-width="1" style="display:none"/>`;
+    s += `<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+    svg.innerHTML = s;
+    const hit = svg.querySelector('#hit'), xh = svg.querySelector('#xh');
+    const move = ev => {
+      const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
+      let k = 0, best = 1e9; xs.forEach((x, j) => { const d = Math.abs(X(x) - px); if (d < best) { best = d; k = j; } });
+      xh.setAttribute('x1', X(xs[k])); xh.setAttribute('x2', X(xs[k])); xh.style.display = '';
+      tip.innerHTML = `<b>${fmtX(xs[k], true)}</b><br>` + series.map(se => `<span class="sw" style="background:${se.color}"></span>${esc(se.name)}: <b>${se.values[k] == null ? '–' : fmtY(se.values[k], true)}</b>`).join('<br>');
+      tip.style.display = 'block';
+      const tx = X(xs[k]) + 12, w = tip.offsetWidth;
+      tip.style.left = (tx + w > W ? X(xs[k]) - w - 12 : tx) + 'px'; tip.style.top = (m.t + 6) + 'px';
+    };
+    hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+    hit.addEventListener('pointerleave', () => { tip.style.display = 'none'; xh.style.display = 'none'; });
+  };
+  draw(); new ResizeObserver(draw).observe(el);
+}
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+function niceXs(xs, iw) { const n = Math.max(2, Math.min(xs.length, Math.floor(iw / 60))); const step = Math.ceil(xs.length / n); return xs.filter((_, k) => k % step === 0); }
+function legend(el, items) { el.innerHTML = items.map(i => `<span><span class="sw" style="background:${i.color}"></span>${esc(i.name)}</span>`).join(''); }
+
+// ---------- rows ----------
+function whyFix(why, fixes, whyLabel = 'Why it failed', fixLabel = 'How to correct it') {
+  if (!why) return '';
+  const list = (fixes || []).map(([st, x]) => `<li><span class="tag ${st === 'applied' ? 'done' : 'next'}">${st === 'applied' ? 'Done' : 'Next'}</span>${esc(x)}</li>`).join('');
+  return `<div class="whyfix"><div class="why"><b>${whyLabel}</b>${esc(why)}</div><div class="fix"><b>${fixLabel}</b><ul>${list}</ul></div></div>`;
+}
+const chipFor = t => t.pass ? '<span class="chip pass">Pass</span>' : '<span class="chip fail">Fail</span>';
+function renderTests(tests, f) {
+  const list = tests.filter(t => f === 'all' || (f === 'fail' ? !t.pass : t.part === f));
+  $('#tests').innerHTML = list.map(t => `<div class="row"><div class="id">${t.id}</div><div class="main"><h3>${esc(t.name)}</h3><p class="res">${esc(t.result)}</p>${t.pass ? '' : whyFix(t.failWhy, t.fixes)}</div><div class="std"><b>Method</b> ${esc(t.standard)}<br><b>Pass if</b> ${esc(t.criteria)}</div><div class="out">${chipFor(t)}</div></div>`).join('') || '<p class="status">None.</p>';
+}
+function scenChip(s) {
+  if (s.fixed) return `<span class="chip pass">Fixed</span>`;
+  if (!s.ok) return `<span class="chip fail">${esc(s.verdict)}</span>`;
+  if (s.expect === 'limit') return `<span class="chip lim">${esc(s.verdict)}</span>`;
+  return `<span class="chip pass">${esc(s.verdict)}</span>`;
+}
+function renderScen(sc) {
+  $('#scen').innerHTML = sc.map(s => `<div class="row"><div class="id">${s.id}</div><div class="main"><div class="group">${esc(s.group)} · expected: ${esc(s.expect)}</div><h3>${esc(s.name)}</h3>${s.fixed
+      ? `<p class="before"><b>First version: ${esc(s.v1Verdict)}.</b> ${esc(cap(s.v1Note))}</p>${whyFix(s.failWhy, s.fixes, 'Why it failed', 'What we changed')}<p class="res"><b>After the fix:</b> ${esc(s.note)}</p>`
+      : `<p class="res">${esc(cap(s.note))}</p>${whyFix(s.failWhy, s.fixes, s.ok && s.expect !== 'limit' ? 'Where it falls short' : 'Why it fails', 'How to correct it')}`}</div><div class="std">${s.std ? `<b>Standard</b> ${esc(s.std)}<br>` : ''}<b>Why it matters</b> ${esc(s.why)}</div><div class="out">${scenChip(s)}</div></div>`).join('');
+}
+
+fetch('results/results.json').then(r => r.json()).then(R => {
+  const T = Object.fromEntries(R.tests.map(t => [t.id, t]));
+  const mv = T.B01.data, idle = T.A08.data, hf = T.A15.data;
+  $('#figs').innerHTML = [
+    [`${R.summary.passed} / ${R.summary.tests}`, 'tests pass'],
+    [`${R.summary.scenariosAsExpected} / ${R.summary.scenarios}`, `failure scenarios behave as predicted (${R.summary.fixed} after a fix)`],
+    [pct(mv.secSaving), 'lower kWh per good tonne'],
+    [`${idle.detected} / ${idle.windows}`, `idle furnaces caught, ${idle.falseAlarms} false alarms`],
+    [`${Math.round(hf.qcImpactDay - hf.earlyDay)} days`, 'heater fault caught before QC suffers'],
+  ].map(([n, l]) => `<div><div class="fig-n">${n}</div><div class="fig-l">${l}</div></div>`).join('');
+
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || v;
+  const c1 = 'var(--s1)', c2 = 'var(--s2)';
+  const sw = R.charts.secWeekly;
+  const sv = sw.flatMap(w => [w.with, w.without]);
+  lineChart($('#secChart'), { xs: sw.map(w => w.week), series: [{ name: 'Without BatchBand', color: c2, values: sw.map(w => w.without) }, { name: 'With BatchBand', color: c1, values: sw.map(w => w.with) }],
+    fmtX: (x, long) => long ? `Week ${x}` : `Wk ${x}`, fmtY: (y, long) => long ? `${y.toFixed(0)} kWh/t` : y.toFixed(0),
+    yMin: Math.floor(Math.min(...sv) / 20) * 20 - 20, yMax: Math.ceil(Math.max(...sv) / 20) * 20 + 10, marks: [{ x: 4.5, label: 'alerts acted on →' }] });
+  legend($('#secLegend'), [{ name: 'With BatchBand', color: c1 }, { name: 'Without (same plant, same seed)', color: c2 }]);
+  $('#secTake').textContent = `Weeks 5–8: ${mv.secOpen.sec.toFixed(0)} → ${mv.secClosed.sec.toFixed(0)} kWh/t, with ${pct(mv.tonnesGain)} more good output on the same shifts. Total kWh went up, because the furnaces made more parts in the hours they were hot anyway.`;
+
+  const pd = R.charts.phaseDaily, days = [...new Set([...pd.F1, ...pd.F2].map(d => d.day))].sort((a, b) => a - b);
+  const get = (arr, d) => { const x = arr.find(y => y.day === d); return x ? x.pct : null; };
+  const f1 = days.map(d => get(pd.F1, d)), f2 = days.map(d => get(pd.F2, d));
+  lineChart($('#phaseChart'), { xs: days, series: [{ name: 'F1 (fault from day 35)', color: c1, values: f1 }, { name: 'F2 (healthy)', color: c2, values: f2 }],
+    fmtX: (x, long) => long ? `Day ${x}` : `${x}`, fmtY: (y, long) => long ? `${y.toFixed(1)} %` : `${y.toFixed(0)}%`, yMin: 0, yMax: 30,
+    refs: [{ y: 5, label: '5 % limit' }], marks: [{ x: pd.faultStartDay, label: 'fault starts', left: true }, { x: pd.alertDay, label: 'BatchBand alert' }] });
+  legend($('#phaseLegend'), [{ name: 'F1 (heater fault from day 35)', color: c1 }, { name: 'F2 (healthy)', color: c2 }]);
+  $('#phaseTake').textContent = `Alert on day ${pd.alertDay}. QC rejects start rising around day ${Math.round(pd.qcImpactDay)}, when the element has lost 15 % of its output. F2 stays near its ${hf.baseline.F2.toFixed(1)} % baseline, with no false alarm.`;
+
+  renderTests(R.tests, 'all');
+  for (const b of document.querySelectorAll('.filters button')) b.addEventListener('click', () => {
+    for (const x of document.querySelectorAll('.filters button')) x.setAttribute('aria-pressed', x === b);
+    renderTests(R.tests, b.dataset.f);
+  });
+  renderScen(R.scenarios);
+  $('#foot').textContent = `Generated ${R.generatedAt.slice(0, 16).replace('T', ' ')} UTC from ${R.plant.batches} simulated batches (seed ${R.plant.seed}) · BatchBand prototype · Sigma Squad · Yuva Yodha Energy Tech Hackathon 2026`;
+}).catch(e => { $('#tests').innerHTML = `<p class="status">Could not load results/results.json (${esc(e.message)}). Run <code>node tools/run-tests.mjs</code> and serve this folder over http.</p>`; });
+</script>
+</body>
+</html>

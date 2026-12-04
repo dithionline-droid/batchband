@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>BatchBand architecture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1800px;background:#fff;font:15px/1.35 Inter,Arial,sans-serif;color:#0e1a14}
+.hd{background:#0d3b2a;color:#fff;padding:22px 36px;display:flex;justify-content:space-between;align-items:flex-end}
+.hd h1{margin:0;font-size:30px}.hd p{margin:4px 0 0;color:#b9d8c3}
+.wrap{padding:22px 36px 26px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;margin-bottom:10px}
+.lay{background:#0d3b2a;color:#fff;border-radius:10px;padding:12px;font-weight:700;font-size:16px;display:flex;flex-direction:column;justify-content:center}
+.lay span{font-weight:400;font-size:12.5px;color:#b9d8c3;margin-top:4px}
+.boxes{display:flex;gap:12px}
+.b{flex:1;border:2px solid #3dcd58;border-radius:10px;padding:10px 12px;background:#f2faf3}
+.b b{display:block;font-size:15px;margin-bottom:3px}.b small{display:block;color:#465a4d;font-size:12.5px}
+.b.se{border-color:#3dcd58;background:#e4f6e7}.b.se b::after{content:" · Schneider";color:#1f9e3c;font-weight:600;font-size:12px}
+.b.edge{border-color:#c98a00;background:#fff7dc}.b.cloud{border-color:#2563a8;background:#eaf2fc}.b.out{border-color:#8a9a8f;background:#fafafa}
+.arrow{display:grid;grid-template-columns:170px 1fr;gap:16px;margin:-2px 0 8px}
+.arrow div{display:flex;gap:30px;align-items:center;justify-content:center;color:#465a4d;font-size:13px}
+.arrow div span::before{content:"▼ ";color:#1f9e3c}
+.arrow div span.up::before{content:"▲▼ ";color:#2563a8}
+.foot{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:14px}
+.panel{border:1px solid #dbe4dc;border-radius:10px;padding:12px 14px}
+.panel h3{margin:0 0 8px;font-size:15px}
+.dm{display:flex;flex-wrap:wrap;gap:8px}
+.dm div{border:1px solid #9fb3a6;border-radius:8px;padding:6px 9px;font-size:12.5px;background:#fff}.dm div b{display:block;font-size:13px}
+.dm div.k{border:2px solid #0d3b2a;background:#e4f6e7}
+ol{margin:0;padding-left:20px;font-size:13px}ol li{margin-bottom:3px}
+</style></head><body>
+<div class="hd"><div><h1>BatchBand: system architecture and data flow</h1><p>One heat-treatment line · urgent rules at the edge, learning in the cloud · works through internet outages</p></div><p>Yuva Yodha Energy Tech Hackathon 2026 · Smart Manufacturing</p></div>
+<div class="wrap">
+<div class="row"><div class="lay">1 · Sense<span>on the existing panel and furnace, one short shutdown</span></div><div class="boxes">
+<div class="b se"><b>PowerTag M250 ×2 · F160 ×1</b><small>M250 on heater feeders F1, F2 (~167 A at full power); F160 on tempering<br>kW, kWh, phase currents, voltage · wireless</small></div>
+<div class="b se"><b>PowerTag Energy M63 ×3</b><small>Quench pump, endo generator, washer<br>aux kW · wireless</small></div>
+<div class="b"><b>Furnace controller</b><small>Temperature PV/SP, door switch<br>Modbus RTU (RS485)</small></div>
+<div class="b"><b>Platform scale</b><small>Stable batch weight marks batch start<br>RS485 / data port</small></div>
+<div class="b"><b>Gas meter (gas-fired lines)</b><small>Pulse output → direct emissions<br>for CBAM</small></div>
+</div></div>
+<div class="arrow"><div></div><div><span>wireless 2.4 GHz</span><span>Modbus RTU via gateway</span><span>pulse inputs</span></div></div>
+<div class="row"><div class="lay">2 · Gateway<span>in the LT panel</span></div><div class="boxes">
+<div class="b se" style="flex:3"><b>EcoStruxure Panel Server Advanced (PAS800L)</b><small>Concentrates PowerTags · Modbus-SL gateway for controller and scale · digital/pulse inputs · local data logger (buffer) · publishes over Modbus TCP on the plant LAN and HTTPS to cloud</small></div>
+<div class="b out"><b>Modbus relay module</b><small>Drives the hooter and beacon at each furnace</small></div>
+</div></div>
+<div class="arrow"><div></div><div><span>Modbus TCP, local LAN, 60 s poll</span><span>relay coil write</span></div></div>
+<div class="row"><div class="lay" style="background:#7a5600">3 · Edge<span>floor terminal, no internet needed</span></div><div class="boxes">
+<div class="b edge"><b>Batch tracker</b><small>Scale weight + one tap SKU (pre-filled from day plan) opens a batch record; joins kW, temperature, soak timer</small></div>
+<div class="b edge"><b>Rules engine</b><small>Hot and empty 20 min after unload (past the normal 8–18 min changeover) → hooter + phone alert · soak-end alert · live energy vs budget · red/amber/green verdict and likely cause</small></div>
+<div class="b edge"><b>Band cache</b><small>Latest per-family coefficients from cloud; keeps scoring batches offline</small></div>
+<div class="b edge"><b>Store and forward</b><small>Queues readings and batch records while 4G is down; syncs on reconnect</small></div>
+<div class="b edge"><b>IP65 touch terminal</b><small>Hindi · Punjabi · English; one colour and one reason per batch</small></div>
+</div></div>
+<div class="arrow"><div></div><div><span class="up">HTTPS over 4G: readings and batch records up, refreshed bands down</span></div></div>
+<div class="row"><div class="lay" style="background:#1d4f87">4 · Cloud<span>BatchBand service</span></div><div class="boxes">
+<div class="b cloud"><b>Ingest + time-series store</b><small>Minute readings, events, batch records (Postgres + Timescale)</small></div>
+<div class="b cloud"><b>Band model</b><small>E = b0 + b1·W·ΔT + b2·ΔTinit + b3·soak per SKU family; trimmed OLS; retrained weekly; pooled cluster prior for new plants</small></div>
+<div class="b cloud"><b>M&amp;V engine</b><small>ISO 50006 indicator (kWh per good tonne), adjusted baseline, ASHRAE G14 uncertainty, quality guardrails</small></div>
+<div class="b cloud"><b>Health analytics</b><small>Phase imbalance, holding-power drift, motor current trends</small></div>
+<div class="b cloud"><b>Reports and ledgers</b><small>Weekly ₹/t by SKU, top losses, CBAM lot ledger, Tally/Zoho vouchers</small></div>
+</div></div>
+<div class="arrow"><div></div><div><span>WhatsApp / SMS</span><span>web dashboard</span><span>TallyPrime XML (local agent) · Zoho Books API</span><span>CSV / PDF</span></div></div>
+<div class="row"><div class="lay" style="background:#4a5a50">5 · People and systems<span>who acts on it</span></div><div class="boxes">
+<div class="b out"><b>Operator</b><small>Hooter at the furnace; verdict on the terminal</small></div>
+<div class="b out"><b>Supervisor</b><small>Phone alert with ₹ lost and the action</small></div>
+<div class="b out"><b>Owner</b><small>Weekly ₹ per tonne, savings, health warnings</small></div>
+<div class="b out"><b>Accountant · ERP</b><small>Energy cost by SKU into TallyPrime / Zoho Books</small></div>
+<div class="b out"><b>EU buyer / verifier</b><small>Lot-level energy and emissions record (CN 7318)</small></div>
+</div></div>
+<div class="foot">
+<div class="panel"><h3>Data model: the batch record joins everything</h3><div class="dm">
+<div class="k"><b>Batch</b>id, furnace, SKU, weight, T_charge, T_init, soak std/actual, kWh, verdict</div>
+<div><b>SKU</b>family, grade, T_target, standard soak, full load</div>
+<div><b>Furnace</b>id, rated kW, holding kW baseline</div>
+<div><b>EnergyReading</b>device, ts, kW, kWh, I1–I3</div>
+<div><b>Event</b>idle, soak-end, alert, ack</div>
+<div><b>BandModel</b>family, coefficients, σ, trained on</div>
+<div><b>Lot</b>customer, CN code, batches, MWh, tCO₂</div>
+<div><b>FuelReading</b>pulses, m³, direct tCO₂</div></div></div>
+<div class="panel"><h3>Deployment, one line</h3><ol>
+<li>Clip PowerTags on breakers, mount Panel Server (one short panel shutdown)</li>
+<li>Wire controller, scale, gas pulse, hooter relay (no downtime)</li>
+<li>Load SKU master, mount terminal (no downtime)</li>
+<li>Weeks 1–4 monitor-only: baseline and bands trained</li>
+<li>Week 5 on: alerts live, savings measured weekly</li></ol>
+<p style="margin:8px 0 0;font-size:12.5px;color:#465a4d"><b>In this prototype</b> layers 1–2 are simulated: the app runs on a seeded plant simulator, and an independent physics-based plant tests the engine against an answer key (repo <code>validation/</code>).</p></div>
+</div>
+</div></body></html>

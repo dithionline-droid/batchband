@@ -1,0 +1,2803 @@
+{
+ "charts": {
+  "secWeekly": [
+   {
+    "week": 1,
+    "without": 444.747,
+    "with": 444.747
+   },
+   {
+    "week": 2,
+    "without": 430.807,
+    "with": 430.807
+   },
+   {
+    "week": 3,
+    "without": 455.072,
+    "with": 455.072
+   },
+   {
+    "week": 4,
+    "without": 448.351,
+    "with": 448.351
+   },
+   {
+    "week": 5,
+    "without": 433.722,
+    "with": 395.617
+   },
+   {
+    "week": 6,
+    "without": 447.409,
+    "with": 405.449
+   },
+   {
+    "week": 7,
+    "without": 477.846,
+    "with": 428.381
+   },
+   {
+    "week": 8,
+    "without": 461.474,
+    "with": 416.401
+   }
+  ],
+  "phaseDaily": {
+   "F1": [
+    {
+     "day": 0,
+     "pct": 1.09
+    },
+    {
+     "day": 1,
+     "pct": 1.083
+    },
+    {
+     "day": 2,
+     "pct": 1.072
+    },
+    {
+     "day": 3,
+     "pct": 1.099
+    },
+    {
+     "day": 4,
+     "pct": 1.117
+    },
+    {
+     "day": 5,
+     "pct": 1.113
+    },
+    {
+     "day": 7,
+     "pct": 1.095
+    },
+    {
+     "day": 8,
+     "pct": 1.106
+    },
+    {
+     "day": 9,
+     "pct": 1.082
+    },
+    {
+     "day": 10,
+     "pct": 1.077
+    },
+    {
+     "day": 11,
+     "pct": 1.111
+    },
+    {
+     "day": 12,
+     "pct": 1.104
+    },
+    {
+     "day": 14,
+     "pct": 1.074
+    },
+    {
+     "day": 15,
+     "pct": 1.116
+    },
+    {
+     "day": 16,
+     "pct": 1.099
+    },
+    {
+     "day": 17,
+     "pct": 1.095
+    },
+    {
+     "day": 18,
+     "pct": 1.098
+    },
+    {
+     "day": 19,
+     "pct": 1.108
+    },
+    {
+     "day": 21,
+     "pct": 1.088
+    },
+    {
+     "day": 22,
+     "pct": 1.107
+    },
+    {
+     "day": 23,
+     "pct": 1.105
+    },
+    {
+     "day": 24,
+     "pct": 1.103
+    },
+    {
+     "day": 25,
+     "pct": 1.072
+    },
+    {
+     "day": 26,
+     "pct": 1.093
+    },
+    {
+     "day": 28,
+     "pct": 1.07
+    },
+    {
+     "day": 29,
+     "pct": 1.103
+    },
+    {
+     "day": 30,
+     "pct": 1.092
+    },
+    {
+     "day": 31,
+     "pct": 1.094
+    },
+    {
+     "day": 32,
+     "pct": 1.1
+    },
+    {
+     "day": 33,
+     "pct": 1.091
+    },
+    {
+     "day": 35,
+     "pct": 0.801
+    },
+    {
+     "day": 36,
+     "pct": 1.259
+    },
+    {
+     "day": 37,
+     "pct": 2.404
+    },
+    {
+     "day": 38,
+     "pct": 3.705
+    },
+    {
+     "day": 39,
+     "pct": 5.06
+    },
+    {
+     "day": 40,
+     "pct": 6.306
+    },
+    {
+     "day": 42,
+     "pct": 9.191
+    },
+    {
+     "day": 43,
+     "pct": 10.546
+    },
+    {
+     "day": 44,
+     "pct": 11.982
+    },
+    {
+     "day": 45,
+     "pct": 13.33
+    },
+    {
+     "day": 46,
+     "pct": 15.062
+    },
+    {
+     "day": 47,
+     "pct": 16.379
+    },
+    {
+     "day": 49,
+     "pct": 19.576
+    },
+    {
+     "day": 50,
+     "pct": 21.059
+    },
+    {
+     "day": 51,
+     "pct": 22.686
+    },
+    {
+     "day": 52,
+     "pct": 24.353
+    },
+    {
+     "day": 53,
+     "pct": 25.861
+    },
+    {
+     "day": 54,
+     "pct": 27.484
+    }
+   ],
+   "F2": [
+    {
+     "day": 0,
+     "pct": 1.173
+    },
+    {
+     "day": 1,
+     "pct": 1.158
+    },
+    {
+     "day": 2,
+     "pct": 1.149
+    },
+    {
+     "day": 3,
+     "pct": 1.112
+    },
+    {
+     "day": 4,
+     "pct": 1.138
+    },
+    {
+     "day": 5,
+     "pct": 1.168
+    },
+    {
+     "day": 7,
+     "pct": 1.142
+    },
+    {
+     "day": 8,
+     "pct": 1.136
+    },
+    {
+     "day": 9,
+     "pct": 1.16
+    },
+    {
+     "day": 10,
+     "pct": 1.146
+    },
+    {
+     "day": 11,
+     "pct": 1.143
+    },
+    {
+     "day": 12,
+     "pct": 1.165
+    },
+    {
+     "day": 14,
+     "pct": 1.162
+    },
+    {
+     "day": 15,
+     "pct": 1.148
+    },
+    {
+     "day": 16,
+     "pct": 1.17
+    },
+    {
+     "day": 17,
+     "pct": 1.138
+    },
+    {
+     "day": 18,
+     "pct": 1.16
+    },
+    {
+     "day": 19,
+     "pct": 1.14
+    },
+    {
+     "day": 21,
+     "pct": 1.156
+    },
+    {
+     "day": 22,
+     "pct": 1.177
+    },
+    {
+     "day": 23,
+     "pct": 1.162
+    },
+    {
+     "day": 24,
+     "pct": 1.164
+    },
+    {
+     "day": 25,
+     "pct": 1.166
+    },
+    {
+     "day": 26,
+     "pct": 1.172
+    },
+    {
+     "day": 28,
+     "pct": 1.134
+    },
+    {
+     "day": 29,
+     "pct": 1.168
+    },
+    {
+     "day": 30,
+     "pct": 1.161
+    },
+    {
+     "day": 31,
+     "pct": 1.153
+    },
+    {
+     "day": 32,
+     "pct": 1.144
+    },
+    {
+     "day": 33,
+     "pct": 1.165
+    },
+    {
+     "day": 35,
+     "pct": 1.171
+    },
+    {
+     "day": 36,
+     "pct": 1.139
+    },
+    {
+     "day": 37,
+     "pct": 1.156
+    },
+    {
+     "day": 38,
+     "pct": 1.165
+    },
+    {
+     "day": 39,
+     "pct": 1.158
+    },
+    {
+     "day": 40,
+     "pct": 1.164
+    },
+    {
+     "day": 42,
+     "pct": 1.161
+    },
+    {
+     "day": 43,
+     "pct": 1.155
+    },
+    {
+     "day": 44,
+     "pct": 1.148
+    },
+    {
+     "day": 45,
+     "pct": 1.159
+    },
+    {
+     "day": 46,
+     "pct": 1.14
+    },
+    {
+     "day": 47,
+     "pct": 1.193
+    },
+    {
+     "day": 49,
+     "pct": 1.154
+    },
+    {
+     "day": 50,
+     "pct": 1.173
+    },
+    {
+     "day": 51,
+     "pct": 1.141
+    },
+    {
+     "day": 52,
+     "pct": 1.15
+    },
+    {
+     "day": 53,
+     "pct": 1.144
+    },
+    {
+     "day": 54,
+     "pct": 1.146
+    }
+   ],
+   "faultStartDay": 35,
+   "alertDay": 39,
+   "qcImpactDay": 42.875
+  }
+ },
+ "generatedAt": "2026-12-01T08:18:37.000Z",
+ "runtimeSec": 138,
+ "plant": {
+  "batches": 681,
+  "weeks": 8,
+  "seed": 20261121
+ },
+ "summary": {
+  "tests": 33,
+  "passed": 29,
+  "scenarios": 37,
+  "scenariosAsExpected": 37,
+  "fixed": 5
+ },
+ "tests": [
+  {
+   "id": "A01",
+   "part": "A",
+   "name": "Batch segmentation",
+   "standard": "PowerTag Energy F160 is IEC 61557-12 Class 1 (±1 %); segmentation should add less error than the meter itself",
+   "criteria": "≥ 98 % of true batches found; median batch-energy error ≤ 1 %",
+   "result": "681/681 batches found (100.0%), 1 split in two by a data gap; batch energy error median 0.4%, 95th pct 0.8%",
+   "pass": true,
+   "data": {
+    "trueBatches": 681,
+    "engineBatches": 682,
+    "matched": 681,
+    "duplicates": 1,
+    "withEnergy": 673,
+    "energyMedianAPE": 0.004,
+    "energyP95APE": 0.008,
+    "endExact": 1,
+    "soakStartMedianErrMin": 4,
+    "soakStartP10": 2,
+    "soakStartP90": 5,
+    "soakEstimated": 652,
+    "usable": 649
+   }
+  },
+  {
+   "id": "A02",
+   "part": "A",
+   "name": "Soak-start estimate (no load thermocouple)",
+   "standard": "Engineering check: the alert margin must cover the estimate error",
+   "criteria": "80 % of estimates within 0 to +7 min of the true soak start (late is safe, early is not)",
+   "result": "median error +4 min (10th–90th pct 2 to 5 min) on 652 batches",
+   "pass": true,
+   "data": {
+    "trueBatches": 681,
+    "engineBatches": 682,
+    "matched": 681,
+    "duplicates": 1,
+    "withEnergy": 673,
+    "energyMedianAPE": 0.004,
+    "energyP95APE": 0.008,
+    "endExact": 1,
+    "soakStartMedianErrMin": 4,
+    "soakStartP10": 2,
+    "soakStartP90": 5,
+    "soakEstimated": 652,
+    "usable": 649
+   }
+  },
+  {
+   "id": "A03",
+   "part": "A",
+   "name": "Band model calibration, training weeks 1–4",
+   "standard": "ASHRAE Guideline 14: CV(RMSE) ≤ 30 % and NMBE within ±10 % (hourly limits; a batch is 1.5–3 h)",
+   "criteria": "CV(RMSE) ≤ 30 %, |NMBE| ≤ 10 %",
+   "result": "CV(RMSE) 3.2%, NMBE -2.0%, R² 0.935 on 219 normal batches",
+   "pass": true,
+   "data": {
+    "model": {
+     "ok": true,
+     "b": [
+      14.242,
+      2.103,
+      9.117,
+      0.366,
+      4.011
+     ],
+     "n": 325,
+     "nKept": 255,
+     "p": 5,
+     "bandLo": -4.474,
+     "bandHi": 4.589,
+     "alertHi": 6.421,
+     "trainStats": {
+      "n": 255,
+      "meanActual": 142.298,
+      "cvrmse": 0.024,
+      "nmbe": 0,
+      "r2": 0.982
+     },
+     "fittedAt": 70560,
+     "weeks": [
+      3,
+      6
+     ],
+     "history": [
+      {
+       "weeks": [
+        0,
+        3
+       ],
+       "n": 326,
+       "cvrmse": 0.027,
+       "b": [
+        16.713,
+        2.047,
+        9.417,
+        0.357,
+        0.564
+       ]
+      },
+      {
+       "weeks": [
+        1,
+        4
+       ],
+       "n": 328,
+       "cvrmse": 0.025,
+       "b": [
+        16.894,
+        2.055,
+        9.324,
+        0.34,
+        1.459
+       ]
+      },
+      {
+       "weeks": [
+        2,
+        5
+       ],
+       "n": 325,
+       "cvrmse": 0.027,
+       "b": [
+        17.031,
+        2.056,
+        9.058,
+        0.347,
+        3.22
+       ]
+      },
+      {
+       "weeks": [
+        3,
+        6
+       ],
+       "n": 325,
+       "cvrmse": 0.024,
+       "b": [
+        14.242,
+        2.103,
+        9.117,
+        0.366,
+        4.011
+       ]
+      }
+     ]
+    },
+    "train": {
+     "n": 219,
+     "meanActual": 143.869,
+     "cvrmse": 0.032,
+     "nmbe": -0.02,
+     "r2": 0.935
+    }
+   }
+  },
+  {
+   "id": "A04",
+   "part": "A",
+   "name": "Band model on unseen weeks 5–8",
+   "standard": "ASHRAE Guideline 14 hourly limits (batch level) and monthly limits (weekly totals: CV ≤ 15 %, NMBE ±5 %)",
+   "criteria": "batch CV(RMSE) ≤ 30 % and |NMBE| ≤ 10 %; weekly totals CV ≤ 15 % and |NMBE| ≤ 5 %",
+   "result": "batches: CV 2.9%, NMBE 1.6% (n 162); weekly totals: CV 1.9%, NMBE 2.1%. NMBE drifts 0.9% → 1.6% → 2.4% → 3.0% as F2's insulation wears",
+   "pass": true,
+   "data": {
+    "test": {
+     "n": 162,
+     "meanActual": 148.943,
+     "cvrmse": 0.029,
+     "nmbe": 0.016,
+     "r2": 0.959
+    },
+    "byFurnace": {
+     "F1": {
+      "n": 45,
+      "meanActual": 147.32,
+      "cvrmse": 0.031,
+      "nmbe": 0.004,
+      "r2": 0.972
+     },
+     "F2": {
+      "n": 117,
+      "meanActual": 149.568,
+      "cvrmse": 0.029,
+      "nmbe": 0.021,
+      "r2": 0.95
+     }
+    },
+    "byWeek": [
+     {
+      "week": 5,
+      "n": 56,
+      "meanActual": 144.482,
+      "cvrmse": 0.024,
+      "nmbe": 0.009,
+      "r2": 0.953
+     },
+     {
+      "week": 6,
+      "n": 40,
+      "meanActual": 151.439,
+      "cvrmse": 0.033,
+      "nmbe": 0.016,
+      "r2": 0.97
+     },
+     {
+      "week": 7,
+      "n": 33,
+      "meanActual": 150.419,
+      "cvrmse": 0.031,
+      "nmbe": 0.024,
+      "r2": 0.908
+     },
+     {
+      "week": 8,
+      "n": 33,
+      "meanActual": 152.014,
+      "cvrmse": 0.037,
+      "nmbe": 0.03,
+      "r2": 0.959
+     }
+    ],
+    "weekly": {
+     "n": 4,
+     "meanActual": 6032.207,
+     "cvrmse": 0.019,
+     "nmbe": 0.021,
+     "r2": 0.994
+    }
+   }
+  },
+  {
+   "id": "A05",
+   "part": "A",
+   "name": "New product (leave one SKU out)",
+   "standard": "ASHRAE Guideline 14 hourly limits, applied to an SKU the model never saw",
+   "criteria": "every SKU: CV(RMSE) ≤ 30 %, |NMBE| ≤ 10 %",
+   "result": "worst SKU M10-8.8: CV 4.8%, NMBE 2.8%; all 8 SKUs pass",
+   "pass": true,
+   "data": [
+    {
+     "sku": "M6-8.8",
+     "n": 68,
+     "cvrmse": 0.033,
+     "nmbe": 0.014
+    },
+    {
+     "sku": "M8-8.8",
+     "n": 43,
+     "cvrmse": 0.034,
+     "nmbe": 0.015
+    },
+    {
+     "sku": "M10-8.8",
+     "n": 60,
+     "cvrmse": 0.048,
+     "nmbe": 0.028
+    },
+    {
+     "sku": "M12-10.9",
+     "n": 61,
+     "cvrmse": 0.03,
+     "nmbe": 0.015
+    },
+    {
+     "sku": "M14-10.9",
+     "n": 36,
+     "cvrmse": 0.027,
+     "nmbe": 0.006
+    },
+    {
+     "sku": "M16-10.9",
+     "n": 50,
+     "cvrmse": 0.03,
+     "nmbe": 0.008
+    },
+    {
+     "sku": "M20-10.9",
+     "n": 36,
+     "cvrmse": 0.031,
+     "nmbe": 0.016
+    },
+    {
+     "sku": "M24-12.9",
+     "n": 23,
+     "cvrmse": 0.022,
+     "nmbe": 0.01
+    }
+   ]
+  },
+  {
+   "id": "A06",
+   "part": "A",
+   "name": "Band coverage on normal batches, weeks 5–8",
+   "standard": "Statistical check: a P10–P90 band should hold about 80 % of normal batches",
+   "criteria": "70–90 % of normal batches inside the band",
+   "result": "77.2% inside the band; 7.4% above the alert line (band refitted weekly on the trailing 4 weeks; fitted once, it falls to 59.3%, see D25)",
+   "pass": true,
+   "data": {
+    "coverage": 0.772,
+    "aboveAlert": 0.074
+   }
+  },
+  {
+   "id": "A07",
+   "part": "A",
+   "name": "Band flags the batches that carried waste",
+   "standard": "Precision/recall against the answer key",
+   "criteria": "≥ 70 % of batches with ≥ 5 kWh of operator waste are above the alert line; estimated excess within ±15 % of the true waste",
+   "result": "76/97 flagged (78.4%); estimated excess 1652 kWh vs true 1743 kWh",
+   "pass": true,
+   "data": {
+    "est": 1652.279,
+    "truth": 1742.95
+   }
+  },
+  {
+   "id": "A08",
+   "part": "A",
+   "name": "Live alert: Idle at temperature (furnace hot, nothing loaded)",
+   "standard": "Numenta Anomaly Benchmark (NAB) window scoring, standard profile (A_TP 1, A_FP −0.11, A_FN −1); 0 = never fires, 100 = perfect",
+   "criteria": "recall ≥ 90 %, precision ≥ 90 %, NAB ≥ 80",
+   "result": "337/339 episodes caught, 0 false alarms; median 7 min into the episode; 90.8% of the waste still ahead when the alert fired; NAB 98.8",
+   "pass": true,
+   "data": {
+    "windows": 339,
+    "detected": 337,
+    "missed": 2,
+    "falseAlarms": 0,
+    "recall": 0.994,
+    "precision": 1,
+    "medianDelayMin": 7,
+    "wasteKWh": 11024.173,
+    "addressableKWh": 10007.862,
+    "addressableShare": 0.908,
+    "nab": 98.803,
+    "nabLowFP": 98.803,
+    "nabLowFN": 99.006,
+    "rangeRecallFlat": 0.938,
+    "rangeRecallFront": 0.892,
+    "overlapOnlyFront": 0.791
+   }
+  },
+  {
+   "id": "A09",
+   "part": "A",
+   "name": "Live alert: Soak overrun",
+   "standard": "Numenta Anomaly Benchmark (NAB) window scoring, standard profile (A_TP 1, A_FP −0.11, A_FN −1); 0 = never fires, 100 = perfect",
+   "criteria": "recall ≥ 90 %, precision ≥ 90 %, NAB ≥ 80",
+   "result": "143/151 episodes caught, 0 false alarms; median 9 min into the episode; 74.1% of the waste still ahead when the alert fired; NAB 93.2",
+   "pass": true,
+   "data": {
+    "windows": 151,
+    "detected": 143,
+    "missed": 8,
+    "falseAlarms": 0,
+    "recall": 0.947,
+    "precision": 1,
+    "medianDelayMin": 9,
+    "wasteKWh": 2153.83,
+    "addressableKWh": 1596.351,
+    "addressableShare": 0.741,
+    "nab": 93.25,
+    "nabLowFP": 93.25,
+    "nabLowFN": 93.736,
+    "rangeRecallFlat": 0.834,
+    "rangeRecallFront": 0.752,
+    "overlapOnlyFront": 0.557
+   }
+  },
+  {
+   "id": "A10",
+   "part": "A",
+   "name": "Live alert: Door left open while loading",
+   "standard": "Numenta Anomaly Benchmark (NAB) window scoring, standard profile (A_TP 1, A_FP −0.11, A_FN −1); 0 = never fires, 100 = perfect",
+   "criteria": "recall ≥ 90 %, precision ≥ 90 %, NAB ≥ 80",
+   "result": "32/32 episodes caught, 0 false alarms; median 3 min into the episode; 72.3% of the waste still ahead when the alert fired; NAB 98.3",
+   "pass": true,
+   "data": {
+    "windows": 32,
+    "detected": 32,
+    "missed": 0,
+    "falseAlarms": 0,
+    "recall": 1,
+    "precision": 1,
+    "medianDelayMin": 3,
+    "wasteKWh": 783.76,
+    "addressableKWh": 566.799,
+    "addressableShare": 0.723,
+    "nab": 98.292,
+    "nabLowFP": 98.292,
+    "nabLowFN": 98.863,
+    "rangeRecallFlat": 0.849,
+    "rangeRecallFront": 0.752,
+    "overlapOnlyFront": 0.504
+   }
+  },
+  {
+   "id": "A11",
+   "part": "A",
+   "name": "Live alert: Quench agitator and fan left on with the furnace off",
+   "standard": "Numenta Anomaly Benchmark (NAB) window scoring, standard profile (A_TP 1, A_FP −0.11, A_FN −1); 0 = never fires, 100 = perfect",
+   "criteria": "recall ≥ 90 %, precision ≥ 90 %, NAB ≥ 80",
+   "result": "6/6 episodes caught, 0 false alarms; median 30 min into the episode; 98.4% of the waste still ahead when the alert fired; NAB 99.9",
+   "pass": true,
+   "data": {
+    "windows": 6,
+    "detected": 6,
+    "missed": 0,
+    "falseAlarms": 0,
+    "recall": 1,
+    "precision": 1,
+    "medianDelayMin": 30,
+    "wasteKWh": 1024.72,
+    "addressableKWh": 1008.257,
+    "addressableShare": 0.984,
+    "nab": 99.944,
+    "nabLowFP": 99.944,
+    "nabLowFN": 99.963,
+    "rangeRecallFlat": 0.992,
+    "rangeRecallFront": 0.984,
+    "overlapOnlyFront": 0.968
+   }
+  },
+  {
+   "id": "A12",
+   "part": "A",
+   "name": "Live alert: Furnace left hot over the weekend",
+   "standard": "Numenta Anomaly Benchmark (NAB) window scoring, standard profile (A_TP 1, A_FP −0.11, A_FN −1); 0 = never fires, 100 = perfect",
+   "criteria": "recall ≥ 90 %, precision ≥ 90 %, NAB ≥ 80",
+   "result": "1/1 episodes caught, 0 false alarms; median 44 min into the episode; 97.7% of the waste still ahead when the alert fired; NAB 99.9",
+   "pass": true,
+   "data": {
+    "windows": 1,
+    "detected": 1,
+    "missed": 0,
+    "falseAlarms": 0,
+    "recall": 1,
+    "precision": 1,
+    "medianDelayMin": 44,
+    "wasteKWh": 242.777,
+    "addressableKWh": 237.253,
+    "addressableShare": 0.977,
+    "nab": 99.92,
+    "nabLowFP": 99.92,
+    "nabLowFN": 99.947,
+    "rangeRecallFlat": 0.989,
+    "rangeRecallFront": 0.978,
+    "overlapOnlyFront": 0.955
+   }
+  },
+  {
+   "id": "A13",
+   "part": "A",
+   "name": "Underloaded basket",
+   "standard": "Precision/recall by batch",
+   "criteria": "recall ≥ 95 %, precision ≥ 95 %",
+   "result": "52/52 caught, 0 false",
+   "pass": true,
+   "data": {
+    "truth": 52,
+    "alerted": 52,
+    "tp": 52,
+    "recall": 1,
+    "precision": 1
+   }
+  },
+  {
+   "id": "A14",
+   "part": "A",
+   "name": "No early-unload advice (quality safety)",
+   "standard": "AIAG CQI-9 treats time at temperature as a monitored process parameter: an energy tool must never push a batch out early",
+   "criteria": "zero soak alerts before the batch’s real soak is complete",
+   "result": "0 premature alerts",
+   "pass": true,
+   "data": []
+  },
+  {
+   "id": "A15",
+   "part": "A",
+   "name": "Heater element fault (phase current unbalance)",
+   "standard": "NEMA MG-1 unbalance definition (max deviation from average ÷ average); 5 % used as the hard limit",
+   "criteria": "alert before QC starts to suffer (day 43); no alert on the healthy furnace",
+   "result": "fault starts day 35; early-warning alert day 39, over 5 % day 39 (baseline 1.1 %, end of run 27.5 %); F2: no alert",
+   "pass": true,
+   "data": {
+    "furnace": "F1",
+    "startDay": 35,
+    "qcImpactDay": 42.875,
+    "earlyDay": 39,
+    "criticalDay": 39,
+    "falseOnOther": null,
+    "baseline": {
+     "F1": 1.097,
+     "F2": 1.148
+    },
+    "final": {
+     "F1": 27.484,
+     "F2": 1.146
+    }
+   }
+  },
+  {
+   "id": "A16",
+   "part": "A",
+   "name": "Insulation / door-seal wear (holding power)",
+   "standard": "Trend test: +10 % holding power vs the first two weeks",
+   "criteria": "alert within 5 days of the true +10 % crossing (day 37); none on F1",
+   "result": "alert day 39; F1: no alert",
+   "pass": true,
+   "data": {
+    "furnace": "F2",
+    "startDay": 14,
+    "plus10Day": 37.333,
+    "detectedDay": 39,
+    "falseOnOther": null
+   }
+  },
+  {
+   "id": "A17",
+   "part": "A",
+   "name": "Quench pump wear (aux power)",
+   "standard": "Trend test: +5 % vs baseline",
+   "criteria": "alert on F2AUX; none on F1AUX",
+   "result": "wear starts day 21; alert day 47; F1AUX: no alert",
+   "pass": true,
+   "data": {
+    "line": "F2AUX",
+    "startDay": 21,
+    "detectedDay": 47,
+    "falseOnOther": null
+   }
+  },
+  {
+   "id": "B01",
+   "part": "B",
+   "name": "Closed loop: specific energy (kWh per good tonne), weeks 5–8",
+   "standard": "ISO 50006 energy performance indicator (SEC), compared with the true counterfactual (same plant, same seed, nobody acting)",
+   "criteria": "SEC at least 5 % lower than the counterfactual",
+   "result": "454 → 411 kWh/t (9.6% lower); good output 23.0% higher on the same shifts",
+   "pass": true,
+   "data": {
+    "baselineDays": 28,
+    "reportingDays": 28,
+    "baselineFit": {
+     "n": 28,
+     "meanActual": 3197.118,
+     "cvrmse": 0.057,
+     "nmbe": 0,
+     "r2": 0.982
+    },
+    "adjustedBaselineKWh": 94954.235,
+    "actualKWh": 100383.96,
+    "estSavingsKWh": -5429.725,
+    "estSavingsFrac": -0.057,
+    "fsu": 0.244,
+    "trueAdjustedKWh": 98095.858,
+    "trueSavingsKWh": -2288.102,
+    "trueSavingsFrac": -0.023,
+    "secOpen": {
+     "kWh": 90270.34,
+     "goodTonnes": 198.629,
+     "sec": 454.467
+    },
+    "secClosed": {
+     "kWh": 100383.96,
+     "goodTonnes": 244.244,
+     "sec": 410.999
+    },
+    "secSaving": 0.096,
+    "tonnesGain": 0.23,
+    "secBaseline": 444.622,
+    "secReporting": 410.999,
+    "estSecSaving": 0.076,
+    "secDailyCv": 0.102,
+    "secModel": {
+     "n": 24,
+     "meanActual": 501.117,
+     "cvrmse": 0.102,
+     "nmbe": 0,
+     "r2": 0.845
+    },
+    "secFsu": 0.361,
+    "secFsuAbs": 0.027,
+    "withinUncertainty": true,
+    "nrWearKWh": 1036.481,
+    "nrMixKWhPerT": -2.917,
+    "secBaselineAdj": 446.129,
+    "estSecSavingAdj": 0.079,
+    "adjWithin": true,
+    "rho": -0.15,
+    "secFsuRho": 0.311,
+    "rawWithinRho": true,
+    "adjWithinRho": true
+   }
+  },
+  {
+   "id": "B02",
+   "part": "B",
+   "name": "Can the shop measure that saving itself?",
+   "standard": "Before/after SEC from the shop’s own meters, with ASHRAE Guideline 14 fractional savings uncertainty (must be < 50 % at 68 % confidence)",
+   "criteria": "FSU < 50 %, and the true saving lies inside the estimate ± its uncertainty",
+   "result": "estimate 7.6% ± 2.7% (FSU 36.1%); true 9.6%. The estimate is conservative: F2 and F1 got worse during the same weeks",
+   "pass": true,
+   "data": {
+    "baselineDays": 28,
+    "reportingDays": 28,
+    "baselineFit": {
+     "n": 28,
+     "meanActual": 3197.118,
+     "cvrmse": 0.057,
+     "nmbe": 0,
+     "r2": 0.982
+    },
+    "adjustedBaselineKWh": 94954.235,
+    "actualKWh": 100383.96,
+    "estSavingsKWh": -5429.725,
+    "estSavingsFrac": -0.057,
+    "fsu": 0.244,
+    "trueAdjustedKWh": 98095.858,
+    "trueSavingsKWh": -2288.102,
+    "trueSavingsFrac": -0.023,
+    "secOpen": {
+     "kWh": 90270.34,
+     "goodTonnes": 198.629,
+     "sec": 454.467
+    },
+    "secClosed": {
+     "kWh": 100383.96,
+     "goodTonnes": 244.244,
+     "sec": 410.999
+    },
+    "secSaving": 0.096,
+    "tonnesGain": 0.23,
+    "secBaseline": 444.622,
+    "secReporting": 410.999,
+    "estSecSaving": 0.076,
+    "secDailyCv": 0.102,
+    "secModel": {
+     "n": 24,
+     "meanActual": 501.117,
+     "cvrmse": 0.102,
+     "nmbe": 0,
+     "r2": 0.845
+    },
+    "secFsu": 0.361,
+    "secFsuAbs": 0.027,
+    "withinUncertainty": true,
+    "nrWearKWh": 1036.481,
+    "nrMixKWhPerT": -2.917,
+    "secBaselineAdj": 446.129,
+    "estSecSavingAdj": 0.079,
+    "adjWithin": true,
+    "rho": -0.15,
+    "secFsuRho": 0.311,
+    "rawWithinRho": true,
+    "adjWithinRho": true
+   }
+  },
+  {
+   "id": "B03",
+   "part": "B",
+   "name": "Waste removed, weeks 5–8 (answer key)",
+   "standard": "Answer key, same seed with and without alerts",
+   "criteria": "idle-at-temperature waste down ≥ 40 %; over-soak down ≥ 40 %; aux-left-on down ≥ 70 %",
+   "result": "idle 5797 → 2437 kWh; over-soak 1006 → 498; aux 510 → 61. 73 of 301 'load next' alerts could not be acted on (no material)",
+   "pass": true,
+   "data": {
+    "open": {
+     "pump_wear": 136.55,
+     "insulation_wear": 1008.88,
+     "over_soak": 1006.25,
+     "idle_hold": 5796.771,
+     "door_open_long": 341.03,
+     "underload": 420.21,
+     "heater_fault": 132.38,
+     "aux_left_on": 509.82
+    },
+    "closed": {
+     "pump_wear": 130.32,
+     "insulation_wear": 1220.24,
+     "over_soak": 498.18,
+     "idle_hold": 2437.305,
+     "door_open_long": 486.95,
+     "underload": 484.69,
+     "heater_fault": 170.55,
+     "aux_left_on": 61.48
+    },
+    "actions": {
+     "aux_off": {
+      "sent": 7,
+      "complied": 4,
+      "blocked": 0
+     },
+     "end_soak": {
+      "sent": 90,
+      "complied": 73,
+      "blocked": 0
+     },
+     "load_next": {
+      "sent": 301,
+      "complied": 256,
+      "blocked": 73
+     }
+    }
+   }
+  },
+  {
+   "id": "C01",
+   "part": "C",
+   "name": "Detection and model on five other random plants",
+   "standard": "Repeatability across seeds (different product mix, gaps, cuts, waste timing)",
+   "criteria": "every seed passes A01, A04, A08, A09 and A15",
+   "result": "idle recall 99.1%–100.0%, soak recall 95.3%–97.7%, soak precision ≥ 99.1%, model CV ≤ 4.4%, heater fault caught day 37–38",
+   "pass": true,
+   "data": [
+    {
+     "seed": 101,
+     "batches": 683,
+     "found": 1,
+     "energyAPE": 0.004,
+     "idleR": 1,
+     "idleP": 1,
+     "soakR": 0.977,
+     "soakP": 1,
+     "premature": 0,
+     "auxR": 1,
+     "ulR": 1,
+     "cv": 0.043,
+     "nmbe": 0.022,
+     "heaterDay": 38,
+     "qcDay": 42.875
+    },
+    {
+     "seed": 202,
+     "batches": 691,
+     "found": 1,
+     "energyAPE": 0.004,
+     "idleR": 0.991,
+     "idleP": 1,
+     "soakR": 0.963,
+     "soakP": 1,
+     "premature": 0,
+     "auxR": 1,
+     "ulR": 0.98,
+     "cv": 0.041,
+     "nmbe": 0.025,
+     "heaterDay": 37,
+     "qcDay": 42.875
+    },
+    {
+     "seed": 303,
+     "batches": 698,
+     "found": 1,
+     "energyAPE": 0.004,
+     "idleR": 1,
+     "idleP": 1,
+     "soakR": 0.953,
+     "soakP": 1,
+     "premature": 0,
+     "auxR": 1,
+     "ulR": 1,
+     "cv": 0.044,
+     "nmbe": 0.021,
+     "heaterDay": 38,
+     "qcDay": 42.875
+    },
+    {
+     "seed": 404,
+     "batches": 689,
+     "found": 1,
+     "energyAPE": 0.004,
+     "idleR": 0.994,
+     "idleP": 0.997,
+     "soakR": 0.976,
+     "soakP": 0.992,
+     "premature": 1,
+     "auxR": 1,
+     "ulR": 1,
+     "cv": 0.033,
+     "nmbe": 0.019,
+     "heaterDay": 37,
+     "qcDay": 42.875
+    },
+    {
+     "seed": 505,
+     "batches": 687,
+     "found": 1,
+     "energyAPE": 0.004,
+     "idleR": 0.997,
+     "idleP": 1,
+     "soakR": 0.966,
+     "soakP": 0.991,
+     "premature": 1,
+     "auxR": 1,
+     "ulR": 1,
+     "cv": 0.038,
+     "nmbe": 0.021,
+     "heaterDay": 37,
+     "qcDay": 42.875
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "part": "C",
+   "name": "No early-unload advice on five other random plants",
+   "standard": "Same safety rule as A14",
+   "criteria": "zero premature soak alerts on every seed",
+   "result": "2 in 3448 batches, both 3–4 min early, both from a wrong SKU tap between products that share a set point (M12/M14 at 860 °C, M20/M24 at 870 °C), which temperature cannot reveal. Wrong taps with a different set point are now caught by the recipe check. Fix: scan the job card instead of tapping",
+   "pass": false,
+   "data": [
+    {
+     "seed": 101,
+     "premature": 0
+    },
+    {
+     "seed": 202,
+     "premature": 0
+    },
+    {
+     "seed": 303,
+     "premature": 0
+    },
+    {
+     "seed": 404,
+     "premature": 1
+    },
+    {
+     "seed": 505,
+     "premature": 1
+    }
+   ],
+   "failWhy": "BatchBand times the soak from the SKU the operator tapped. M12/M14 (860 °C) and M20/M24 (870 °C) share a set point but not a soak time, so when one is tapped for the other the furnace temperature looks right and the recipe check has nothing to catch. The soak alert then fires against the shorter soak.",
+   "fixes": [
+    [
+     "proposed",
+     "Replace tapping with a barcode or QR scan of the job card at the scale, which removes wrong taps at the source."
+    ],
+    [
+     "proposed",
+     "Until then, word the soak alert as \"M12-10.9, 30-min soak complete: confirm against the job card before unloading\", so the operator checks rather than obeys."
+    ],
+    [
+     "applied",
+     "Wrong taps between products with DIFFERENT set points are already caught by the recipe check (22 of 104 in D20) and get no soak advice."
+    ]
+   ]
+  },
+  {
+   "id": "E01",
+   "part": "E",
+   "name": "Hardening energy per kg vs a real heat-treatment plant",
+   "standard": "Chalmers energy audit of a Swedish heat-treatment plant: hardening furnaces at utilisation 0.78–0.86 used 0.26–0.71 kWh/kg (0.22 utilisation: 2.28)",
+   "criteria": "fake plant inside 0.26–0.71 kWh/kg at a similar utilisation",
+   "result": "0.31 kWh/kg at utilisation 0.68 (furnace loaded ÷ furnace hot). Low end of the range, as expected at 860 °C instead of 950 °C",
+   "pass": true,
+   "data": {
+    "hard": 0.312,
+    "util": [
+     0.685,
+     0.671
+    ]
+   }
+  },
+  {
+   "id": "E02",
+   "part": "E",
+   "name": "Tempering energy per kg vs the same plant",
+   "standard": "Chalmers audit: tempering furnaces (160–650 °C) at utilisation 0.28–0.65 used 0.10–0.23 kWh/kg",
+   "criteria": "fake plant inside 0.10–0.23 kWh/kg",
+   "result": "0.077 kWh/kg: below the range. The fake T1 is loaded almost continuously, runs at 460 °C and has no fan or retort; real tempering furnaces sit idle more and retort designs use about 30 % more energy. The fake plant therefore UNDER-states tempering waste. It does not affect the hardening results, which is where BatchBand acts",
+   "pass": false,
+   "data": {
+    "temp": 0.077
+   },
+   "failWhy": "The fake tempering furnace is loaded almost continuously, runs at 460 °C, and is modelled without a circulation fan or retort. The Chalmers tempering furnaces ran at 28–65 % utilisation, and retort designs use about 30 % more energy. So the simulator under-states tempering energy and tempering waste.",
+   "fixes": [
+    [
+     "proposed",
+     "Recalibrate T1 in the simulator: add a circulation-fan load, raise its loss coefficient, and let it idle between batches like a real one."
+    ],
+    [
+     "proposed",
+     "On the pilot, meter the real tempering furnace from day 1 and fit the simulator to it."
+    ],
+    [
+     "applied",
+     "BatchBand’s claims rest on the hardening furnaces, which are realistic (E01); the report states the tempering gap rather than hiding it."
+    ]
+   ]
+  },
+  {
+   "id": "E03",
+   "part": "E",
+   "name": "Hardening energy vs an industry target",
+   "standard": "JST Consultancy (heat-treatment furnace advisers): direct hardening in multi-purpose furnaces needs about 1 kWh/kg; aim below 1 kWh/kg for high-temperature processes",
+   "criteria": "fake plant below 1 kWh/kg (a well-run but ordinary shop)",
+   "result": "0.31 kWh/kg. Lower than a sealed-quench multi-purpose furnace, which also runs a protective-atmosphere generator that the fake plant does not have",
+   "pass": true,
+   "data": {
+    "hard": 0.312
+   }
+  },
+  {
+   "id": "E04",
+   "part": "E",
+   "name": "Savings claim vs a published audit",
+   "standard": "Chalmers audit: housekeeping measures (no capital spend) worth 7.7 % of the plant’s electricity; real plants also leave furnaces hot over weekends",
+   "criteria": "BatchBand’s measured saving within half to double the published housekeeping figure",
+   "result": "measured 7.6% (true 9.6%) against 7.7 % published: same order, so the claim is plausible rather than inflated",
+   "pass": true,
+   "data": {}
+  },
+  {
+   "id": "F01",
+   "part": "F",
+   "name": "Alert load on the operator",
+   "standard": "EEMUA 191 / ISA-18.2 / IEC 62682: under 1 alarm per 10 min on average is \"very likely acceptable\"; more than 10 in 10 min is a flood; fewer than 5 stale (over 24 h) alarms on any day",
+   "criteria": "average ≤ 1 per 10 min, no flood (also right after a 3-day gateway outage), stale < 5 on any day",
+   "result": "28 alerts a day for the whole line (0.20 per 10 min), peak 3 in 10 min, 2 after the outage; 7 stale alarms in 8 weeks (aux left on over a weekend), at most 2 on a day",
+   "pass": true,
+   "data": {
+    "default": {
+     "alerts": 1578,
+     "perDayAvg": 28.179,
+     "perDayMax": 47,
+     "per10MinAvg": 0.196,
+     "per10MinPeak": 3,
+     "floodIntervals": 0,
+     "staleAlarms": 7,
+     "staleList": [
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 8580
+      },
+      {
+       "type": "left_hot",
+       "target": "F2",
+       "start": 28710
+      },
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 28757
+      },
+      {
+       "type": "aux_on",
+       "target": "F2AUX",
+       "start": 38853
+      },
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 58980
+      },
+      {
+       "type": "aux_on",
+       "target": "F2AUX",
+       "start": 59033
+      },
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 69092
+      }
+     ]
+    },
+    "gateway": {
+     "alerts": 1480,
+     "perDayAvg": 26.429,
+     "perDayMax": 47,
+     "per10MinAvg": 0.184,
+     "per10MinPeak": 2,
+     "floodIntervals": 0,
+     "staleAlarms": 7,
+     "staleList": [
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 8580
+      },
+      {
+       "type": "left_hot",
+       "target": "F2",
+       "start": 28710
+      },
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 28757
+      },
+      {
+       "type": "aux_on",
+       "target": "F2AUX",
+       "start": 38853
+      },
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 58980
+      },
+      {
+       "type": "aux_on",
+       "target": "F2AUX",
+       "start": 59033
+      },
+      {
+       "type": "aux_on",
+       "target": "F1AUX",
+       "start": 69092
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "F02",
+   "part": "F",
+   "name": "NAB scores under the other two application profiles",
+   "standard": "Numenta Anomaly Benchmark: \"reward low FP\" (A_FP −0.22) and \"reward low FN\" (A_FN −2.0)",
+   "criteria": "≥ 80 for every alert type under both profiles",
+   "result": "idle hot 99/99, soak overrun 93/94, door open 98/99, aux on 100/100, left hot 100/100",
+   "pass": true,
+   "data": {
+    "idle_hot": {
+     "lowFP": 98.803,
+     "lowFN": 99.006
+    },
+    "soak_overrun": {
+     "lowFP": 93.25,
+     "lowFN": 93.736
+    },
+    "door_open": {
+     "lowFP": 98.292,
+     "lowFN": 98.863
+    },
+    "aux_on": {
+     "lowFP": 99.944,
+     "lowFN": 99.963
+    },
+    "left_hot": {
+     "lowFP": 99.92,
+     "lowFN": 99.947
+    }
+   }
+  },
+  {
+   "id": "F03",
+   "part": "F",
+   "name": "Range-based recall, flat bias",
+   "standard": "Tatbul et al., \"Precision and Recall for Time Series\" (NeurIPS 2018): α·existence + (1−α)·overlap, α = 0.5, flat positional bias",
+   "criteria": "≥ 0.75 for every alert type",
+   "result": "idle hot 0.94, soak overrun 0.83, door open 0.85, aux on 0.99, left hot 0.99",
+   "pass": true,
+   "data": {
+    "idle_hot": 0.938,
+    "soak_overrun": 0.834,
+    "door_open": 0.849,
+    "aux_on": 0.992,
+    "left_hot": 0.989
+   }
+  },
+  {
+   "id": "F04",
+   "part": "F",
+   "name": "Range-based recall, front-end bias, overlap only",
+   "standard": "Same metric, strictest setting: α = 0 and front-end bias, which weighs the START of each waste episode most (the part you most want to stop)",
+   "criteria": "≥ 0.6 for every alert type",
+   "result": "idle hot 0.79, soak overrun 0.56, door open 0.50, aux on 0.97, left hot 0.96. Fails on soak overrun and door open: the soak alert waits 7 min past the standard on purpose (so it can never push parts out early), and the door alert waits 6 min; those first minutes are exactly what front-end bias weighs most. A trade-off chosen for quality, kept",
+   "pass": false,
+   "data": {
+    "idle_hot": 0.791,
+    "soak_overrun": 0.557,
+    "door_open": 0.504,
+    "aux_on": 0.968,
+    "left_hot": 0.955
+   },
+   "failWhy": "Both alerts are delayed on purpose. The soak alert waits 7 min past the standard soak so it can never push parts out under-soaked; the door alert waits 6 min because normal loading takes 2–4 min. Front-end bias weighs the first minutes of each episode most, which are exactly the minutes the alerts wait out.",
+   "fixes": [
+    [
+     "proposed",
+     "Add a soft heads-up at the end of the standard soak (\"soak due: prepare to unload\", no instruction to unload), then the unload alert at +7 min. This catches the start of the overrun without any quality risk."
+    ],
+    [
+     "proposed",
+     "Use a local door buzzer at 4 min for the door, instead of a tablet alert."
+    ],
+    [
+     "applied",
+     "Quality comes first: the 7-min margin stays, because it is what keeps early-unload advice at zero (A14)."
+    ]
+   ]
+  },
+  {
+   "id": "F05",
+   "part": "F",
+   "name": "Savings uncertainty with autocorrelation",
+   "standard": "ASHRAE Guideline 14: if residuals are autocorrelated, use n′ = n(1−ρ)/(1+ρ) effective observations",
+   "criteria": "FSU < 50 % after the correction",
+   "result": "lag-1 autocorrelation of daily SEC residuals ρ = -0.15; FSU 36.1% → 31.1% after correction (a negative ρ narrows the band; it still passes uncorrected)",
+   "pass": true,
+   "data": {
+    "rho": -0.15,
+    "fsu": 0.361,
+    "fsuRho": 0.311
+   }
+  },
+  {
+   "id": "F06",
+   "part": "F",
+   "name": "Does the stated uncertainty actually contain the true saving?",
+   "standard": "ASHRAE Guideline 14 FSU is a ±1σ (68 %) band. LBNL (Touzani et al., Energy & Buildings 2019) found the standard methods tend to UNDER-state uncertainty",
+   "criteria": "true saving inside the stated band on ≥ 6 of 8 plants (68 %)",
+   "result": "4 of 8 (4 of 8 with the autocorrelation correction). Every estimate is LOW by 1.3%–4.1%: a bias, not noise. F2’s insulation and F1’s heater wear during the reporting weeks, and a before/after comparison charges that wear to BatchBand. FSU only describes random error, so it cannot see this",
+   "pass": false,
+   "data": [
+    {
+     "seed": 20261121,
+     "true": 0.096,
+     "est": 0.076,
+     "fsuAbs": 0.027,
+     "covered": true,
+     "estAdj": 0.079,
+     "coveredAdj": true,
+     "wearKWh": 1036.481,
+     "coveredRho": true
+    },
+    {
+     "seed": 101,
+     "true": 0.081,
+     "est": 0.056,
+     "fsuAbs": 0.044,
+     "covered": true,
+     "estAdj": 0.068,
+     "coveredAdj": true,
+     "wearKWh": 1360.507,
+     "coveredRho": true
+    },
+    {
+     "seed": 202,
+     "true": 0.072,
+     "est": 0.052,
+     "fsuAbs": 0.027,
+     "covered": true,
+     "estAdj": 0.061,
+     "coveredAdj": true,
+     "wearKWh": 1150.574,
+     "coveredRho": true
+    },
+    {
+     "seed": 303,
+     "true": 0.106,
+     "est": 0.065,
+     "fsuAbs": 0.038,
+     "covered": false,
+     "estAdj": 0.074,
+     "coveredAdj": true,
+     "wearKWh": 1050.881,
+     "coveredRho": false
+    },
+    {
+     "seed": 404,
+     "true": 0.089,
+     "est": 0.076,
+     "fsuAbs": 0.025,
+     "covered": true,
+     "estAdj": 0.085,
+     "coveredAdj": true,
+     "wearKWh": 1207.899,
+     "coveredRho": true
+    },
+    {
+     "seed": 505,
+     "true": 0.091,
+     "est": 0.068,
+     "fsuAbs": 0.022,
+     "covered": false,
+     "estAdj": 0.074,
+     "coveredAdj": true,
+     "wearKWh": 968.701,
+     "coveredRho": false
+    },
+    {
+     "seed": 606,
+     "true": 0.084,
+     "est": 0.059,
+     "fsuAbs": 0.022,
+     "covered": false,
+     "estAdj": 0.062,
+     "coveredAdj": true,
+     "wearKWh": 902.864,
+     "coveredRho": false
+    },
+    {
+     "seed": 707,
+     "true": 0.099,
+     "est": 0.066,
+     "fsuAbs": 0.027,
+     "covered": false,
+     "estAdj": 0.07,
+     "coveredAdj": true,
+     "wearKWh": 1173.384,
+     "coveredRho": false
+    }
+   ],
+   "failWhy": "The before/after comparison charges everything that changed in weeks 5–8 to BatchBand. That includes F2’s insulation wearing (+18 % holding power) and F1’s heater failing, which push energy UP at the same time, so every estimate comes out 1.3–4.1 points low. The G14 uncertainty formula covers only random scatter, not this kind of systematic bias.",
+   "fixes": [
+    [
+     "applied",
+     "An IPMVP non-routine adjustment uses BatchBand’s own measurements: extra holding power from wear, and the product-mix shift. It brings coverage to 8 of 8 (F07). Make it the default way savings are reported."
+    ],
+    [
+     "proposed",
+     "Log maintenance events (insulation repair, element change) so they can be adjusted for explicitly, as IPMVP requires."
+    ]
+   ]
+  },
+  {
+   "id": "F07",
+   "part": "F",
+   "name": "Same check with an IPMVP non-routine adjustment",
+   "standard": "IPMVP / ASHRAE Guideline 14: adjust the baseline for non-routine changes. Here BatchBand’s own wear measurement (extra holding power per degree × degrees × hours hot) and product-mix shift (week-4 band model) feed the adjustment",
+   "criteria": "true saving inside the stated band on ≥ 6 of 8 plants",
+   "result": "8 of 8. Adjusted estimates 6.1%–8.5% vs true 7.2%–10.6%; still slightly conservative",
+   "pass": true,
+   "data": [
+    {
+     "seed": 20261121,
+     "true": 0.096,
+     "est": 0.076,
+     "fsuAbs": 0.027,
+     "covered": true,
+     "estAdj": 0.079,
+     "coveredAdj": true,
+     "wearKWh": 1036.481,
+     "coveredRho": true
+    },
+    {
+     "seed": 101,
+     "true": 0.081,
+     "est": 0.056,
+     "fsuAbs": 0.044,
+     "covered": true,
+     "estAdj": 0.068,
+     "coveredAdj": true,
+     "wearKWh": 1360.507,
+     "coveredRho": true
+    },
+    {
+     "seed": 202,
+     "true": 0.072,
+     "est": 0.052,
+     "fsuAbs": 0.027,
+     "covered": true,
+     "estAdj": 0.061,
+     "coveredAdj": true,
+     "wearKWh": 1150.574,
+     "coveredRho": true
+    },
+    {
+     "seed": 303,
+     "true": 0.106,
+     "est": 0.065,
+     "fsuAbs": 0.038,
+     "covered": false,
+     "estAdj": 0.074,
+     "coveredAdj": true,
+     "wearKWh": 1050.881,
+     "coveredRho": false
+    },
+    {
+     "seed": 404,
+     "true": 0.089,
+     "est": 0.076,
+     "fsuAbs": 0.025,
+     "covered": true,
+     "estAdj": 0.085,
+     "coveredAdj": true,
+     "wearKWh": 1207.899,
+     "coveredRho": true
+    },
+    {
+     "seed": 505,
+     "true": 0.091,
+     "est": 0.068,
+     "fsuAbs": 0.022,
+     "covered": false,
+     "estAdj": 0.074,
+     "coveredAdj": true,
+     "wearKWh": 968.701,
+     "coveredRho": false
+    },
+    {
+     "seed": 606,
+     "true": 0.084,
+     "est": 0.059,
+     "fsuAbs": 0.022,
+     "covered": false,
+     "estAdj": 0.062,
+     "coveredAdj": true,
+     "wearKWh": 902.864,
+     "coveredRho": false
+    },
+    {
+     "seed": 707,
+     "true": 0.099,
+     "est": 0.066,
+     "fsuAbs": 0.027,
+     "covered": false,
+     "estAdj": 0.07,
+     "coveredAdj": true,
+     "wearKWh": 1173.384,
+     "coveredRho": false
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "D01",
+   "group": "Sensor",
+   "name": "Thermocouple reads 20 °C high (F1, from day 28)",
+   "why": "Beyond Type K standard tolerance (±0.75 % ≈ ±6.5 °C at 860 °C); a worn or wrongly placed thermocouple",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 28. A thermometer reading high starts the soak clock early, so BatchBand stops giving soak-timing advice on F1 until the reading is back within tolerance: 0 early-unload alerts, at the cost of soak recall 74.2% overall (an earlier version without this rule gave 3 early-unload alerts)",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 0.994,
+    "soakR": 0.742,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.092,
+    "nmbe": 0.046
+   },
+   "failWhy": "A thermometer reading 20 °C high makes the furnace look at temperature too early, so the soak clock starts early. An intermediate version of the fixes trusted it again once it had re-learned the offset, and gave 3 early-unload alerts.",
+   "fixes": [
+    [
+     "applied",
+     "No soak-timing advice on a furnace whose thermometer is flagged out of Type K tolerance, until the reading is back in line. Early-unload alerts: 0."
+    ],
+    [
+     "proposed",
+     "Replace or recalibrate the thermocouple (system accuracy test); soak alerts resume automatically."
+    ]
+   ]
+  },
+  {
+   "id": "D02",
+   "group": "Sensor",
+   "name": "Thermocouple reads 20 °C low (F1, from day 28)",
+   "why": "Same fault, other direction",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 28; F1 never looks hot enough, so its soak and idle alerts stop until fixed (soak recall overall 74.2%)",
+   "metrics": {
+    "idleR": 0.991,
+    "idleP": 1,
+    "soakR": 0.742,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.078,
+    "nmbe": -0.009
+   },
+   "failWhy": "Reading 20 °C low, the furnace never looks hot enough, so idle and soak alerts on F1 stop.",
+   "fixes": [
+    [
+     "applied",
+     "Flagged on day 28 as outside Type K tolerance."
+    ],
+    [
+     "proposed",
+     "Replace or recalibrate the thermocouple; alerts resume automatically."
+    ]
+   ]
+  },
+  {
+   "id": "D03",
+   "group": "Sensor",
+   "name": "Thermocouple drifting +0.5 °C a day (F2, from day 14)",
+   "why": "Slow thermocouple drift, the classic reason for AMS 2750 / CQI-9 system accuracy tests",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 26 (drift reaches the 6.5 °C tolerance on day 27)",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 0.997,
+    "soakR": 0.702,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.061,
+    "nmbe": 0.048
+   }
+  },
+  {
+   "id": "D04",
+   "group": "Sensor",
+   "name": "Thermocouple 4 °C high: inside tolerance (F1)",
+   "why": "Must NOT raise a false data-quality alarm",
+   "expect": "quiet",
+   "verdict": "No false alarm",
+   "ok": true,
+   "note": "0 offset flags; idle 99.4% / 99.7%, soak 94.7% / 100.0%, underload 100.0% / 100.0%",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 0.997,
+    "soakR": 0.947,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.029,
+    "nmbe": 0.016
+   }
+  },
+  {
+   "id": "D05",
+   "group": "Sensor",
+   "name": "CT ratio wrong: power reads half (F1, from day 28)",
+   "why": "Wrong CT ratio set at commissioning or after a panel change",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 28: heat-up power ~55 kW vs 110 kW nameplate",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.947,
+    "soakP": 0.941,
+    "premature": 9,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.306,
+    "nmbe": -0.149
+   }
+  },
+  {
+   "id": "D06",
+   "group": "Sensor",
+   "name": "CT ratio 10 % off (F1, from day 28)",
+   "why": "A small scaling error: PowerTag computes power and energy from the same CT, so they agree with each other",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "not flagged on its own: peak 99 kW is inside the 80–115 % nameplate window, and PowerTag power and energy agree because both use the same CT. Flagged only on day 54 when the separate heater fault pulled apparent power under 80 %. Meanwhile F1 batches read ~10 % low. Fix: check each PowerTag against the utility meter at commissioning",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.947,
+    "soakP": 0.993,
+    "premature": 1,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.058,
+    "nmbe": -0.018
+   },
+   "failWhy": "A PowerTag computes power and energy from the same CT, so a wrong CT ratio scales both together and they still agree. 99 kW is inside the 80–115 % window around the 110 kW nameplate, so nothing looks wrong.",
+   "fixes": [
+    [
+     "proposed",
+     "At commissioning, compare the sum of all PowerTags with the main incomer or utility meter over a week; they should agree within about 2 %."
+    ],
+    [
+     "proposed",
+     "Measure each heater bank’s resistance once and narrow the nameplate window to ±5 %."
+    ],
+    [
+     "proposed",
+     "Repeat the incomer check every quarter."
+    ]
+   ]
+  },
+  {
+   "id": "D07",
+   "group": "Sensor",
+   "name": "CT fitted backwards (F2, from day 28)",
+   "why": "Common installation mistake",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 28; F2’s import counter stops, so its batch energy reads zero until the CT is turned",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.947,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.005,
+    "cv": 2.24,
+    "nmbe": -1.567
+   }
+  },
+  {
+   "id": "D08",
+   "group": "Sensor",
+   "name": "Thermocouple reading frozen for 2 days (F1, days 30–32)",
+   "why": "Stuck / flat-line transmitter",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 30; frozen value treated as missing; idle 97.3% / 100.0%, soak 93.4% / 100.0%, underload 100.0% / 100.0%",
+   "metrics": {
+    "idleR": 0.973,
+    "idleP": 1,
+    "soakR": 0.934,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.03,
+    "nmbe": 0.017
+   }
+  },
+  {
+   "id": "D09",
+   "group": "Sensor",
+   "name": "Electrical spikes on a thermocouple (F2, 30 a day, ±300 °C)",
+   "why": "Noise from contactors / VFDs on an unshielded lead",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "1686 spikes removed; idle 99.4% / 100.0%, soak 94.7% / 100.0%, underload 100.0% / 100.0%",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.947,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.03,
+    "nmbe": 0.016
+   }
+  },
+  {
+   "id": "D10",
+   "group": "Sensor",
+   "name": "Weighing scale reads 120 kg light",
+   "why": "Scale out of calibration",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "not flagged. Underload alerts: 54 false on full baskets; band still fits (it learns the bias), so energy waste is still found. Fix: weekly test weight",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.947,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 0.491,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.029,
+    "nmbe": 0.016
+   },
+   "failWhy": "Nothing cross-checks the scale. The underload rule trusts the weight it is given, so a scale reading 120 kg light turns full baskets into \"underloaded\" ones.",
+   "fixes": [
+    [
+     "proposed",
+     "Weekly test-weight check, logged in the app; BatchBand blocks underload alerts if it is overdue."
+    ],
+    [
+     "proposed",
+     "Cross-check: if energy per kg jumps on every batch at once while furnace health is steady, flag the scale."
+    ]
+   ]
+  },
+  {
+   "id": "D11",
+   "group": "Data",
+   "name": "Energy counter reset to zero (F1, day 30)",
+   "why": "Meter replaced or reset",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 30; offset carried forward, batch energy error still 0.4%",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.947,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.029,
+    "nmbe": 0.016
+   }
+  },
+  {
+   "id": "D12",
+   "group": "Data",
+   "name": "Scale clock 5 min behind the Panel Server",
+   "why": "Clocks never agree exactly",
+   "expect": "quiet",
+   "verdict": "No false alarm",
+   "ok": true,
+   "note": "inside the 15-min matching window: 100.0% of batches still found; idle 99.4% / 100.0%, soak 94.7% / 100.0%, underload 100.0% / 100.0%",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.947,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.029,
+    "nmbe": 0.016
+   }
+  },
+  {
+   "id": "D13",
+   "group": "Data",
+   "name": "Scale clock 20 min behind",
+   "why": "Beyond the matching window",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "677 unmatched tickets flagged from day 0. Batches lose weight and SKU, so: idle 99.4% / 98.3%, soak 1.3% / 100.0%, underload 0.0% / n/a",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 0.983,
+    "soakR": 0.013,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 0,
+    "ulP": null,
+    "found": 0.996,
+    "energyAPE": 0.004,
+    "cv": null,
+    "nmbe": null
+   },
+   "failWhy": "Scale tickets are matched to door openings within ±15 min. With the scale clock 20 min behind, no ticket matches, so batches lose their weight and SKU: soak and underload detection collapse even though the fault is flagged.",
+   "fixes": [
+    [
+     "proposed",
+     "Sync the scale and tablet clocks to the Panel Server over NTP."
+    ],
+    [
+     "proposed",
+     "Auto-estimate the clock offset from the first day of tickets versus door openings and correct for it."
+    ]
+   ]
+  },
+  {
+   "id": "D14",
+   "group": "Data",
+   "name": "Door switch dead for the whole run (F1)",
+   "why": "Limit switch broken or never wired",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged day 0. F1 idle alerts 0.0% recall (falls back to scale tickets for batches; cannot see the furnace empty)",
+   "metrics": {
+    "idleR": 0.51,
+    "idleP": 1,
+    "soakR": 0.503,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 0.365,
+    "ulP": 1,
+    "found": 0.498,
+    "energyAPE": 0.004,
+    "cv": 0.029,
+    "nmbe": 0.02
+   },
+   "failWhy": "Without the door switch BatchBand cannot see a furnace being emptied, so it never knows the furnace is idle: F1 idle recall drops to 0.",
+   "fixes": [
+    [
+     "proposed",
+     "Replace the switch (flagged on day 0)."
+    ],
+    [
+     "proposed",
+     "Fallback: infer the door from its signature (temperature dip plus power surge) while it is broken."
+    ]
+   ]
+  },
+  {
+   "id": "D15",
+   "group": "Data",
+   "name": "Gateway offline for 3 days (days 30–33)",
+   "why": "Router, power or SIM outage",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "flagged. No live alerts for 3 days; energy totals recovered from the PowerTag counters after reconnect (week 5 energy still complete). idle 93.2% / 100.0%, soak 87.4% / 100.0%, underload 94.2% / 100.0%",
+   "metrics": {
+    "idleR": 0.932,
+    "idleP": 1,
+    "soakR": 0.874,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 0.942,
+    "ulP": 1,
+    "found": 0.931,
+    "energyAPE": 0.004,
+    "cv": 0.031,
+    "nmbe": 0.018
+   },
+   "failWhy": "Live alerts need live data. With the gateway down, nothing reaches BatchBand for 3 days (energy totals are recovered afterwards from the PowerTag counters).",
+   "fixes": [
+    [
+     "proposed",
+     "Add a 4G backup link, or run the idle and soak rules locally on the Panel Server so alerts still reach a local light or buzzer."
+    ],
+    [
+     "proposed",
+     "Alert the supervisor by SMS when the gateway has been silent for 15 min."
+    ]
+   ]
+  },
+  {
+   "id": "D16",
+   "group": "Data",
+   "name": "Operator tablet offline weeks 5–8 (no SKU taps)",
+   "why": "Tablet broken, lost or not used",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "batches flagged 'no SKU', but no alarm that the tablet is down. Soak alerts need the recipe, so soak recall falls to 49.7%; idle and underload unaffected",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.497,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": null,
+    "nmbe": null
+   },
+   "failWhy": "Soak alerts need the recipe, which comes from the SKU tap. With the tablet down, half the over-soaks go unflagged, and nothing tells anyone the tablet is down.",
+   "fixes": [
+    [
+     "proposed",
+     "Tablet heartbeat: \"3 batches in a row without an SKU: is the tablet working?\""
+    ],
+    [
+     "proposed",
+     "Print the SKU barcode on the scale ticket so the recipe arrives with the weight."
+    ]
+   ]
+  },
+  {
+   "id": "D17",
+   "group": "Data",
+   "name": "SKU missing from the recipe sheet (M24-12.9)",
+   "why": "New product added on the floor but not in BatchBand",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "note": "34 batches flagged 'unknown SKU'; they get no band and no soak alert. idle 99.4% / 99.7%, soak 89.4% / 100.0%, underload 100.0% / 100.0%",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 0.997,
+    "soakR": 0.894,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.03,
+    "nmbe": 0.016
+   },
+   "failWhy": "A product missing from the recipe sheet has no set point or soak time, so its batches get no band and no soak alert.",
+   "fixes": [
+    [
+     "proposed",
+     "Prompt the supervisor to add the recipe the first time an unknown SKU appears."
+    ],
+    [
+     "proposed",
+     "Meanwhile, band those batches with the physics model, which works on SKUs it has never seen (A05)."
+    ]
+   ]
+  },
+  {
+   "id": "D18",
+   "group": "Process",
+   "name": "Small over-soaks only (3–8 min)",
+   "why": "Subtle waste below the 7-min safety margin",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "soak recall 6.7%: by design the alert waits 7 min so it never pushes a batch out early. These still show up in the batch band afterwards",
+   "metrics": {
+    "idleR": 0.992,
+    "idleP": 0.997,
+    "soakR": 0.067,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.03,
+    "nmbe": 0.017
+   },
+   "failWhy": "By design: the soak alert waits 7 min past the standard so it never under-soaks parts. Over-soaks shorter than that end before the alert can fire.",
+   "fixes": [
+    [
+     "applied",
+     "They still show up after the fact as energy above the batch band."
+    ],
+    [
+     "proposed",
+     "Add a weekly \"soak discipline\" line per shift (minutes over standard), so small habitual overruns are coached rather than alerted."
+    ],
+    [
+     "proposed",
+     "Narrow the margin only after soak starts are confirmed with a load thermocouple on the pilot."
+    ]
+   ]
+  },
+  {
+   "id": "D19",
+   "group": "Process",
+   "name": "Short idle holds only (5–12 min extra)",
+   "why": "Many small delays instead of a few long ones",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "idle recall 59.4%, waste still ahead at alert 25.2%: the 20-min alert sits above the normal 8–18 min changeover",
+   "metrics": {
+    "idleR": 0.594,
+    "idleP": 1,
+    "soakR": 0.949,
+    "soakP": 0.994,
+    "premature": 1,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.032,
+    "nmbe": 0.018
+   },
+   "failWhy": "The idle alert fires at 20 min because a normal changeover takes 8–18 min; delays of 5–12 extra minutes often end before then.",
+   "fixes": [
+    [
+     "proposed",
+     "Report total changeover time per shift each day, which catches many small delays in aggregate."
+    ],
+    [
+     "proposed",
+     "Learn the normal changeover per SKU from the pilot data and lower the threshold to its 90th percentile."
+    ]
+   ]
+  },
+  {
+   "id": "D20",
+   "group": "Process",
+   "name": "Operators tap the wrong SKU 15 % of the time",
+   "why": "Tablet used carelessly",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "104 wrong taps; the recipe check (furnace holding a different set point from the tapped recipe) caught 22. The rest share a set point with the real SKU and slip through: 7 early-unload alerts (quality risk). Fix: scan the job card instead of tapping",
+   "metrics": {
+    "idleR": 0.994,
+    "idleP": 1,
+    "soakR": 0.894,
+    "soakP": 0.951,
+    "premature": 7,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.033,
+    "nmbe": 0.017
+   },
+   "failWhy": "Same cause as C02, at a higher rate. Wrong taps between products with the same set point but different soak times cannot be seen from temperature.",
+   "fixes": [
+    [
+     "proposed",
+     "Scan the job card instead of tapping."
+    ],
+    [
+     "applied",
+     "Wrong taps with a different set point are caught (22 here) and get no soak advice."
+    ]
+   ]
+  },
+  {
+   "id": "D21",
+   "group": "Process",
+   "name": "Heater fault starts inside the baseline (day 7)",
+   "why": "A fault already present when BatchBand is installed",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "the first two weeks already contain the fault, so the early-warning rule (baseline + 1.5 points) only fires on day 14; the absolute 5 % limit fires on day 14, against QC impact on day 15. Fix: compare against the furnace’s commissioning test, not its first weeks",
+   "metrics": {
+    "idleR": 0.997,
+    "idleP": 1,
+    "soakR": 0.933,
+    "soakP": 1,
+    "premature": 0,
+    "ulR": 1,
+    "ulP": 1,
+    "found": 1,
+    "energyAPE": 0.004,
+    "cv": 0.038,
+    "nmbe": 0.023
+   },
+   "failWhy": "The early-warning rule compares phase unbalance with the furnace’s first two weeks. If the element was already failing then, the \"normal\" it learns is already faulty.",
+   "fixes": [
+    [
+     "proposed",
+     "Baseline against a commissioning test: measure each phase’s current at full power on install day."
+    ],
+    [
+     "applied",
+     "The absolute 5 % ceiling still catches it, on day 14 against QC impact on day 15, but with little margin."
+    ]
+   ]
+  },
+  {
+   "id": "D22",
+   "group": "People",
+   "name": "Operators act on only 30 % of alerts",
+   "why": "Alert fatigue, short-staffed shift",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "SEC saving 5.6% (vs 9.6% at 85 % compliance); output 12.0%",
+   "metrics": {
+    "secSaving": 0.056,
+    "tonnesGain": 0.12
+   },
+   "failWhy": "The saving comes from people acting. At 30 % compliance, most idle and over-soak alerts are ignored, so the saving falls from 9.6 % to 5.6 %.",
+   "fixes": [
+    [
+     "proposed",
+     "Show each shift its alert-response rate."
+    ],
+    [
+     "proposed",
+     "Escalate to the supervisor after two ignored alerts."
+    ],
+    [
+     "proposed",
+     "Put alerts on an andon light by the furnace, not only on the tablet."
+    ],
+    [
+     "proposed",
+     "Link part of the shift incentive to kWh per tonne."
+    ]
+   ]
+  },
+  {
+   "id": "D23",
+   "group": "People",
+   "name": "Operators act on every alert",
+   "why": "Upper bound",
+   "expect": "quiet",
+   "verdict": "Upper bound",
+   "ok": true,
+   "note": "SEC saving 10.4% (vs 9.6% at 85 % compliance); output 25.3%",
+   "metrics": {
+    "secSaving": 0.104,
+    "tonnesGain": 0.253
+   }
+  },
+  {
+   "id": "D24",
+   "group": "Method",
+   "name": "Measuring savings as avoided kWh when output rises",
+   "why": "IPMVP Option C-style daily regression (kWh vs tonnes) is the textbook M&V method",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "says BatchBand saved -5.7% (i.e. used MORE energy) and even the true counterfactual gives -2.3%, because the shop made 23.0% more parts on the same shifts and the model extrapolates past the baseline range. Report SEC (B01/B02), not avoided kWh, unless the shop cuts hours",
+   "metrics": {
+    "estAvoided": -0.057,
+    "trueAvoided": -0.023
+   },
+   "failWhy": "An avoided-kWh model (kWh against tonnes) is asked to predict a week with 23 % more output than any baseline week. It extrapolates, and the furnaces were hot for the same hours anyway, so the extra parts cost little extra energy.",
+   "fixes": [
+    [
+     "applied",
+     "Report specific energy (kWh per good tonne, the ISO 50006 indicator) instead (B01, B02)."
+    ],
+    [
+     "proposed",
+     "Only quote avoided kWh if the shop actually cuts furnace hours, or as normalised savings at a fixed production level."
+    ]
+   ]
+  },
+  {
+   "id": "D25",
+   "group": "Method",
+   "name": "Band fitted once and never refreshed",
+   "why": "Equipment wear moves the normal energy of every batch",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "with the band frozen after week 4, normal batches drift above it (NMBE 0.9% → 2.0% → 4.3% → 5.8%; coverage 59.3%), so the band blames batches for what is really insulation wear. BatchBand therefore refits weekly (A06: 77.2%) and leaves wear to the holding-power alert (A16)",
+   "metrics": {
+    "frozenCoverage": 0.593,
+    "rollingCoverage": 0.772
+   },
+   "failWhy": "A band fitted once to weeks 1–4 drifts out of date as F2’s insulation wears, so normal batches start to look wasteful.",
+   "fixes": [
+    [
+     "applied",
+     "The band is refitted every week on the trailing 4 weeks (A06 coverage back to normal)."
+    ],
+    [
+     "applied",
+     "Wear is reported separately by the holding-power alert (A16)."
+    ]
+   ]
+  },
+  {
+   "id": "D26",
+   "group": "Supply",
+   "name": "Supply voltage 10 % low for a week (days 28–35)",
+   "why": "Heater power falls with voltage squared (−19 %); heat-ups slow down. Must not look like a failing heater or a bad CT",
+   "std": "EN 50160: supply voltage within ±10 % for 95 % of each week",
+   "expect": "quiet",
+   "verdict": "No false alarm",
+   "ok": true,
+   "fixed": null,
+   "note": "no false alarm: peak heat-up power 89 kW is 81 % of nameplate, just inside the 80 % check. idle 99.4% / 99.7%, soak 94.0% / 100.0%, underload 100.0% / 100.0%. A deeper sag (below 0.89 pu, outside EN 50160) would trip the CT-scaling check",
+   "v1Verdict": null,
+   "v1Note": null,
+   "metrics": {
+    "idleR": 0.994,
+    "soakR": 0.94,
+    "premature": 0
+   }
+  },
+  {
+   "id": "D27",
+   "group": "Supply",
+   "name": "Supply 2 % unbalanced from day 14",
+   "why": "On a resistive heater, current follows voltage: a lopsided supply looks like a lopsided heater",
+   "std": "EN 50160: voltage unbalance up to 2 %",
+   "expect": "quiet",
+   "verdict": "No false alarm",
+   "ok": true,
+   "fixed": null,
+   "note": "no false heater alarm; real fault still caught day 39",
+   "v1Verdict": null,
+   "v1Note": null,
+   "metrics": {
+    "idleR": 0.994,
+    "soakR": 0.947,
+    "premature": 0
+   }
+  },
+  {
+   "id": "D28",
+   "group": "Supply",
+   "name": "Supply 4 % unbalanced from day 14",
+   "why": "Same physics, harder: a weak rural feeder",
+   "std": "Beyond EN 50160 (2 %), inside NEMA MG-1’s 5 % ceiling",
+   "expect": "quiet",
+   "verdict": "Failed, fixed",
+   "ok": true,
+   "fixed": true,
+   "note": "no false alarm: phases are judged on current ÷ voltage (conductance), which a lopsided supply does not change; real fault still caught day 39. Phase A current now touches the meter’s 160 A rating and is flagged (day 14.3)",
+   "v1Verdict": "False alarm",
+   "v1Note": "false \"heater element failing\" alarm on day 15 on both furnaces: phase CURRENTS differ because the supply does, not the elements",
+   "metrics": {
+    "idleR": 0.994,
+    "soakR": 0.947,
+    "premature": 0
+   },
+   "failWhy": "On a resistive heater, current follows voltage. With the supply 4 % unbalanced, the phase currents differed by about as much as a failing element makes them differ, so the current-only check raised false alarms on both furnaces from day 15.",
+   "fixes": [
+    [
+     "applied",
+     "Phases are compared on current ÷ voltage (conductance), using the voltages PowerTag already reports. A lopsided supply does not change conductance; a failing element does."
+    ]
+   ]
+  },
+  {
+   "id": "D29",
+   "group": "Sensor",
+   "name": "Transmitter failure signal, downscale 3.6 mA (F1, day 30)",
+   "why": "Thermocouple burn-out or broken wire, signalled low",
+   "std": "NAMUR NE43: ≤ 3.6 mA = failure (on a 0–1200 °C span: −30 °C)",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "fixed": null,
+   "note": "flagged day 30; reading treated as missing for the day",
+   "v1Verdict": null,
+   "v1Note": null,
+   "metrics": {
+    "idleR": 0.985,
+    "soakR": 0.94,
+    "premature": 0
+   }
+  },
+  {
+   "id": "D30",
+   "group": "Sensor",
+   "name": "Transmitter failure signal, upscale 21 mA (F1, day 30)",
+   "why": "Burn-out signalled high, the common default for thermocouple transmitters",
+   "std": "NAMUR NE43: ≥ 21 mA = failure (+1275 °C)",
+   "expect": "caught",
+   "verdict": "Caught",
+   "ok": true,
+   "fixed": null,
+   "note": "flagged day 30",
+   "v1Verdict": null,
+   "v1Note": null,
+   "metrics": {
+    "idleR": 0.985,
+    "soakR": 0.94,
+    "premature": 0
+   }
+  },
+  {
+   "id": "D31",
+   "group": "Sensor",
+   "name": "Transmitter stuck at under-range 3.8 mA (F1, day 30)",
+   "why": "A transmitter saturated low after a wiring fault sends a legal-looking value",
+   "std": "NAMUR NE43: 3.8 mA is still \"measurement information\" (−15 °C), not a failure code",
+   "expect": "caught",
+   "verdict": "Failed, fixed",
+   "ok": true,
+   "fixed": true,
+   "note": "flagged day 30: below 0 °C is impossible for a furnace thermocouple in a Ludhiana shop, and a flat line is checked at any temperature",
+   "v1Verdict": "NOT caught",
+   "v1Note": "−15 °C sat inside the old −20…1200 °C plausibility range, the spike filter accepted the new level after 2 minutes, and the flat-line check only ran above 100 °C. F1 looked like a cold furnace for a whole day",
+   "metrics": {
+    "idleR": 0.985,
+    "soakR": 0.94,
+    "premature": 0
+   },
+   "failWhy": "−15 °C sat inside the old −20 to 1200 °C plausibility range. The spike filter accepted the new level after two minutes, and the flat-line check only ran above 100 °C, so a dead transmitter looked like a cold furnace for a day.",
+   "fixes": [
+    [
+     "applied",
+     "Readings below 0 °C are rejected (impossible for a furnace in a Ludhiana shop), and flat lines are checked at any temperature."
+    ]
+   ]
+  },
+  {
+   "id": "D32",
+   "group": "Process",
+   "name": "Furnace held 15 °C below recipe for 2 days (F1, controller set point wrong)",
+   "why": "Parts under-treated. A quality escape, not an energy problem, but BatchBand is watching the same signal",
+   "std": "AIAG CQI-9: process temperature within ±10 °C of set point; soak timed from the lower tolerance limit",
+   "expect": "caught",
+   "verdict": "Failed, fixed",
+   "ok": true,
+   "fixed": true,
+   "note": "live alert 115 min after the fault began telling the operator to hold the parts, a furnace-level \"stop and check\" on the third batch, and 15 of 17 affected batches flagged in the report",
+   "v1Verdict": "NOT caught",
+   "v1Note": "only the end-of-day thermocouple check flagged it (day 30), blaming the thermocouple; no live alert, and soak alerts stopped because the furnace never reached the recipe temperature that starts the soak clock. 17 batches went through unflagged",
+   "metrics": {
+    "idleR": 0.994,
+    "soakR": 0.914,
+    "premature": 0
+   },
+   "failWhy": "The soak clock starts when the furnace reaches the recipe temperature, so a furnace held 15 °C low never \"started\" its soak and nothing fired live. The daily thermocouple check caught it at day end, but blamed the thermocouple.",
+   "fixes": [
+    [
+     "applied",
+     "Live CQI-9 alert when a loaded furnace settles more than 10 °C from the recipe, telling the operator to hold the parts."
+    ],
+    [
+     "applied",
+     "A furnace-level \"stop and check\" on the third batch in a row."
+    ],
+    [
+     "applied",
+     "Messages now name both the controller set point and the thermocouple."
+    ]
+   ]
+  },
+  {
+   "id": "D33",
+   "group": "Process",
+   "name": "Furnace held 8 °C below recipe (F1, days 30–32)",
+   "why": "Must not be mistaken for operators tapping the wrong SKU",
+   "std": "AIAG CQI-9: inside the ±10 °C tolerance, so legal",
+   "expect": "quiet",
+   "verdict": "Failed, fixed",
+   "ok": true,
+   "fixed": true,
+   "note": "4 \"check the job card\" alerts, then BatchBand saw the same offset on 3 batches in a row, said so once, and re-learned. Soak recall 91.4%",
+   "v1Verdict": "False alarm",
+   "v1Note": "15 false \"wrong SKU tapped\" alerts on F1, one per batch, each switching that batch’s soak alert off (soak recall 91.4%): the recipe check assumed any 6 °C+ shift meant a wrong tap",
+   "metrics": {
+    "idleR": 0.994,
+    "soakR": 0.914,
+    "premature": 0
+   },
+   "failWhy": "The recipe check assumed any steady shift of more than 6 °C meant an operator had tapped the wrong SKU. A furnace legally running 8 °C low got every batch flagged, and each flag switched that batch’s soak alert off.",
+   "fixes": [
+    [
+     "applied",
+     "The same offset on three batches in a row (of different SKUs) is read as the furnace moving, not the taps. BatchBand says so once and re-learns the offset."
+    ]
+   ]
+  },
+  {
+   "id": "D34",
+   "group": "Sensor",
+   "name": "Furnace upgraded to 130 kW (~181 A) on a meter that saturates at 160 A (F1)",
+   "why": "A bigger heater bank fitted without changing the metering",
+   "std": "A meter must be sized for its feeder. Modelled here as readings that go flat at 160 A (e.g. an undersized CT). The PowerTag F160 itself is rated to 160 A and only saturates at 320 A per its datasheet: at 181 A it keeps reading, but outside its rated range and on a breaker class it is not made for",
+   "expect": "caught",
+   "verdict": "Failed, fixed",
+   "ok": true,
+   "fixed": true,
+   "note": "over-range flagged day 0.3; clipped minutes left out of the phase check, so the failing heater is caught day 39 (QC impact day 43). Still a limit: F1 energy reads 7.2% low while clipped. Fix: PowerTag M250",
+   "v1Verdict": "NOT caught",
+   "v1Note": "F1 energy reads 7.2% low, and with all three phases pinned at 160 A the failing heater stays hidden until day 43, after QC has started to suffer (day 43)",
+   "metrics": {
+    "idleR": 0.997,
+    "soakR": 0.948,
+    "premature": 1
+   },
+   "failWhy": "A 130 kW heater draws about 181 A, above what this meter can read, so readings go flat at 160 A during heat-up. The energy record reads low while clipped, and all three phases look identical, which hid the failing heater.",
+   "fixes": [
+    [
+     "applied",
+     "Over-range is flagged, and clipped minutes are left out of the phase check (heater fault back to day 39)."
+    ],
+    [
+     "proposed",
+     "Size every meter for its feeder: PowerTag Energy M250 (for 100–250 A breakers) on any heater above 160 A. That also removes the 7 % energy under-read."
+    ]
+   ]
+  },
+  {
+   "id": "D35",
+   "group": "Sensor",
+   "name": "Every meter off by up to ±1 % (its accuracy class)",
+   "why": "Six meters, six small random errors: the realistic best case",
+   "std": "IEC 61557-12 Class 1, the PowerTag’s stated class",
+   "expect": "quiet",
+   "verdict": "No false alarm",
+   "ok": true,
+   "fixed": null,
+   "note": "no false alarm; idle 99.4% / 100.0%, soak 94.7% / 100.0%, underload 100.0% / 100.0%; model CV 2.9%",
+   "v1Verdict": null,
+   "v1Note": null,
+   "metrics": {
+    "idleR": 0.994,
+    "soakR": 0.947,
+    "premature": 0
+   }
+  },
+  {
+   "id": "D36",
+   "group": "Process",
+   "name": "Saturday shift runs to midnight; BatchBand’s calendar not updated",
+   "why": "Extra shifts are common before a big order",
+   "std": "ISO 50006: operating hours are a static factor; a change needs the baseline (and the alert calendar) updated",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "fixed": false,
+   "note": "10 false \"switch the furnace off\" alerts on Saturday nights, idle recall 97.2%. BatchBand now notices loads after the cut-off, holds the switch-off advice while baskets keep going in, and asks for the calendar to be updated; the rest come in gaps between late loads",
+   "v1Verdict": "Known limit",
+   "v1Note": "15 false \"switch the furnace off\" alerts on Saturday nights, idle recall 97.2%. Every gap after 21:30 looks like a furnace left hot for the weekend",
+   "metrics": {
+    "idleR": 0.972,
+    "soakR": 0.935,
+    "premature": 0
+   },
+   "failWhy": "BatchBand’s shift calendar still says Saturday ends at 21:30, so furnaces still hot after that look like they were left on for the weekend.",
+   "fixes": [
+    [
+     "applied",
+     "Switch-off advice is held while baskets are still going in, and BatchBand asks for the calendar to be updated (false alarms 15 → 10)."
+    ],
+    [
+     "proposed",
+     "Let the supervisor set extra shifts in the app."
+    ],
+    [
+     "proposed",
+     "Propose calendar changes automatically from two weeks of observed load times."
+    ]
+   ]
+  },
+  {
+   "id": "D37",
+   "group": "People",
+   "name": "Material arrives late every day (4–8 h waits)",
+   "std": "ISA-18.2: every alert must call for an action the operator can take",
+   "why": "A low-utilisation shop; the Chalmers audit found its least-used hardening furnace at 22 % utilisation and 2.28 kWh/kg",
+   "expect": "limit",
+   "verdict": "Known limit",
+   "ok": true,
+   "note": "518 of 752 \"load the next basket\" alerts (68.9%) could not be acted on: there was nothing to load. Alarm load stays inside EEMUA 191 (35 a day, peak 3 per 10 min), but these are nuisance alerts. SEC still falls 9.0%. Fix: let the operator mark \"waiting for material\" and switch the advice to a set-back or switch-off",
+   "metrics": {
+    "blockedShare": 0.689,
+    "secSaving": 0.09
+   },
+   "failWhy": "\"Load the next basket\" assumes material is waiting. In a shop short of material, 69 % of these alerts cannot be acted on, which teaches operators to ignore alerts.",
+   "fixes": [
+    [
+     "proposed",
+     "Add a one-tap \"waiting for material\" button that stops repeats and switches the advice to \"set back or switch off\" (with the break-even time)."
+    ],
+    [
+     "proposed",
+     "Pass the material-delay log to production planning."
+    ]
+   ]
+  }
+ ]
+}

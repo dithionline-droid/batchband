@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchBand prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Gurmukhi:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plant energy console an SME owner and a supervisor both read at a glance
+   IDEA the furnace control panel: each batch is a dial with its own allowed band, the hooter is the alert
+   PICTURE live two-furnace power trace for the day, idle holds shaded, batch budgets filling in real time
+   COLOUR Schneider life green on deep green header, white working ground, amber for alerts, red for over budget
+   TYPE Inter Tight for figures and titles, Inter for text, Noto for Hindi and Punjabi alerts
+   LAYOUT header band + tab row; floor view: trace full width, furnace cards and alert feed below; stacks under 700px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1410);--panel:light-dark(#f3f7f3,#122019);--line:light-dark(#dbe4dc,#24372c);
+--ink:light-dark(#0e1a14,#e8f1ea);--mute:light-dark(#566a5d,#9db3a4);
+--deep:#0d3b2a;--green:light-dark(#1f9e3c,#3dcd58);--life:#3dcd58;--amber:light-dark(#c98a00,#ffc629);--amberbg:light-dark(#fff4d1,#33290a);
+--red:light-dark(#c62828,#ff6b5e);--redbg:light-dark(#fde7e4,#3a1612);--greenbg:light-dark(#e4f6e7,#13301c);--blue:light-dark(#2563a8,#7fb2ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.015em}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.08;margin:0}
+h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 10px;max-width:72ch}
+.hi{font-family:"Noto Sans Devanagari",Inter,sans-serif}.pa{font-family:"Noto Sans Gurmukhi",Inter,sans-serif}
+header{background:var(--deep);color:#fff;padding:16px max(4vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between}
+.logo{display:flex;gap:12px;align-items:center}
+.logo svg{flex:none}
+.sub{color:#b9d8c3;font-size:14px;margin-top:4px}
+.tag{font-size:13px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:99px;padding:4px 10px;color:#e1f3e6;white-space:nowrap}
+nav{display:flex;gap:2px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#cfe6d6;text-decoration:none;padding:11px 14px;border-radius:8px 8px 0 0;font-weight:500;font-size:14px}
+nav a:hover{color:#fff;background:#ffffff14}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding:22px max(4vw,16px) 48px;max-width:1320px;margin:0 auto}
+section.view{display:none}section.view.on{display:block}
+.lead{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.lead p{color:var(--mute);margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpi b{display:block;font:600 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi.g b{color:var(--green)}.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amber)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2{align-items:start;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.grid2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.mt{margin-top:14px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.s{min-height:230px}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+svg .lab{paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);white-space:nowrap}
+.ctl output{color:var(--ink);font-weight:600;min-width:4.2em;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--green);width:130px;height:28px}
+button,.btn{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--green)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--life);outline-offset:2px}
+button.pri{background:var(--green);border-color:var(--green);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px}
+.seg button.on{background:var(--deep);color:#fff}
+select,input[type=number],input[type=text]{font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:40px}
+input[type=number]{width:7.5em}
+textarea{width:100%;min-height:120px;font:13px ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+.furn{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.fc .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fc .st{font:600 13px Inter;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st.heat{background:#ffe2cc;color:#8a3b00}.st.soak{background:var(--greenbg);color:var(--green)}.st.unload{background:var(--panel);color:var(--mute)}
+.st.idle{background:var(--amberbg);color:var(--amber)}.st.setback{background:#e3ecfa;color:#2563a8}
+.big{font:600 34px/1 "Inter Tight",Inter,system-ui,sans-serif;white-space:nowrap}
+.meter{height:12px;border-radius:6px;background:var(--panel);border:1px solid var(--line);position:relative;margin:8px 0 4px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:6px}
+.meter i.o{background:var(--red)}
+.meter s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto}
+.al{border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.al.hoot{border-color:var(--amber);background:var(--amberbg)}
+.al.red{border-color:var(--red);background:var(--redbg)}
+.al time{font:600 12px Inter;color:var(--mute);margin-right:6px}
+.horn{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.horn.live{animation:pulse .6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.horn.live{animation:none}}
+.pill{display:inline-block;font:600 12px Inter;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill.red{background:var(--redbg);color:var(--red)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.green{background:var(--greenbg);color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tall{max-height:460px;overflow:auto}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.score div{border-radius:10px;padding:10px;text-align:center;background:var(--bg);border:1px solid var(--line)}
+.score b{display:block;font:600 26px "Inter Tight",Inter,sans-serif}
+.score span{font-size:12px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.45 ui-monospace,Menlo,monospace;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--life);padding:4px 10px;margin:12px 0}
+.res{font:700 clamp(44px,7vw,76px)/1 "Inter Tight";color:var(--green)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;padding:18px max(4vw,16px) 30px;border-top:1px solid var(--line);max-width:1320px;margin:0 auto}
+@media (max-width:860px){.grid2,.grid2e{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.furn{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}.big{font-size:28px}table{font-size:13px}th,td{padding:6px 4px}input[type=range]{width:110px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#3dcd58"/><rect x="8" y="27" width="6" height="9" rx="1.5" fill="#0d3b2a"/><rect x="17" y="19" width="6" height="17" rx="1.5" fill="#0d3b2a"/><rect x="26" y="12" width="6" height="24" rx="1.5" fill="#0d3b2a"/><path d="M6 14h32" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/></svg>
+      <div><h1>BatchBand</h1><div class="sub">An energy budget for every furnace batch · Reference fastener line, Ludhiana</div></div>
+    </div>
+    <span class="tag" id="dataTag">Simulated plant data · seeded, reproducible</span>
+  </div>
+  <nav id="nav">
+    <a href="#floor">Shop floor live</a><a href="#batches">Batch verdicts</a><a href="#savings">Savings (M&amp;V)</a>
+    <a href="#health">Equipment health</a><a href="#reports">Owner reports &amp; exports</a><a href="#upload">Try your own data</a><a href="#payback">Payback</a><a href="../validation/tests.html" class="ext" title="Independent physics-based test report">Validation ↗</a>
+  </nav>
+</header>
+<main>
+<p id="loading">Loading plant data…</p>
+
+<section class="view" id="v-floor">
+  <div class="lead">
+    <div><h2>The hooter sounds while the furnace is still hot</h2>
+    <p>One simulated day on two hardening furnaces. Each batch gets its own kWh budget. After every unload the furnace is legitimately hot and empty for 8–18 minutes while the basket is quenched and the next one charged; the hooter sounds 20 minutes after the unload, just past that, so it only goes off on real idle holds. Drag it down to 5 minutes: on this simulated day it saves a little more, but half its alerts sound on normal changeovers, and a hooter that cries wolf soon gets ignored.</p></div>
+    <div class="ctl">
+      <button class="pri" id="play">Play day</button>
+      <div class="seg" id="speed"><button data-s="40">1×</button><button data-s="120" class="on">3×</button><button data-s="360">9×</button></div>
+      <div class="seg" id="lang"><button data-l="en">EN</button><button data-l="hi" class="on hi">हिं</button><button data-l="pa" class="pa">ਪੰ</button></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <div class="seg" id="bbmode"><button data-m="0">Without BatchBand</button><button data-m="1" class="on">With BatchBand</button></div>
+    <label>Hooter after <input type="range" id="alertMin" min="2" max="30" step="1" value="20"><output id="alertOut">20 min</output></label>
+    <label>Supervisor acts in <input type="range" id="respMin" min="1" max="15" step="1" value="5"><output id="respOut">5 min</output></label>
+    <label>Clock <input type="range" id="clock" min="0" max="1440" step="1" value="0" style="width:180px"><output id="clockOut">00:00</output></label>
+  </div>
+  <div class="kpis" id="floorKpis"></div>
+  <div class="card"><h3>Furnace power through the day <span class="small">(kW; grey = normal changeover, amber = idle hold at temperature, blue = setback)</span></h3><div class="fig" id="traceFig"><svg id="trace"></svg></div></div>
+  <div class="grid2 mt">
+    <div class="furn" id="furnCards"></div>
+    <div class="card"><h3>Alerts and batch verdicts</h3><div class="feed" id="feed"><div class="small">Press Play day, or drag the clock.</div></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-batches">
+  <div class="lead"><div><h2 id="bTitle">A band per batch catches waste a fixed limit misses</h2>
+  <p>40 test batches, 6 with planted waste (+11 to +24%). Same data, two rules. The band model was trained only on metered kWh from weeks 1–4; it never saw which batches were planted.</p></div>
+  <div class="ctl"><div class="seg" id="rule"><button data-r="fixed">Fixed limit</button><button data-r="band" class="on">BatchBand</button></div>
+  <label>Band ± <input type="range" id="bandPct" min="3" max="15" step="1" value="8"><output id="bandOut">8%</output></label>
+  <label>Fixed limit <input type="range" id="fixLim" min="150" max="260" step="5" value="215"><output id="fixOut">215 kWh</output></label></div></div>
+  <div class="grid2">
+    <div class="card"><div class="fig" id="h1Fig" style="min-height:420px"><svg id="h1"></svg></div>
+    <div class="legend"><span><i style="background:var(--green)"></i>normal batch</span><span><i style="background:#f08a24"></i>planted waste</span><span><i style="background:transparent;border:2px solid var(--red)"></i>flagged by rule</span><span><i style="background:var(--line)"></i>batch's own band</span></div></div>
+    <div class="card"><h3>Scorecard on these 40 batches</h3><div class="score" id="h1Score"></div>
+    <h3 class="mt">Across 50 test days (2,000 batches, 300 planted)</h3><div id="mc"></div>
+    <p class="note">What this test can and cannot show: the planted waste is +11 to +24% of a batch, the band is ±8% and normal batch-to-batch scatter is about 2.5%, so these scores show the band catches waste above roughly 8% of a batch. Smaller waste shows up only in weekly totals. Harder cases (sensor faults, wrong SKU taps, wear, short over-soaks) are tested on a separate physics-based plant in the <a href="../validation/tests.html">validation report</a>.</p>
+    <h3 class="mt">What the model learned (weeks 1–4)</h3><div id="coef"></div></div>
+  </div>
+  <div class="card mt"><div class="lead" style="margin:0"><h3>Every batch in weeks 5–8, as the operator sees it</h3>
+  <div class="ctl" style="margin:0"><select id="vf"><option value="all">All verdicts</option><option value="red">Red only</option><option value="amber">Amber only</option><option value="green">Green only</option></select><input type="text" id="vs" placeholder="Search SKU or batch" aria-label="Search"></div></div>
+  <div class="scroll tall"><table><thead><tr><th>Batch</th><th>SKU</th><th class="n">Load kg</th><th class="n">Start °C</th><th class="n">Budget kWh</th><th class="n">Actual kWh</th><th class="n">vs budget</th><th>Verdict and likely cause</th><th class="n">₹ over</th></tr></thead><tbody id="btab"></tbody></table></div><div class="small" id="bcount"></div></div>
+</section>
+
+<section class="view" id="v-savings">
+  <div class="lead"><div><h2 id="mvTitle"></h2><p>Simulated trial: weeks 1–4 monitor-only (baseline), weeks 5–8 alerts live. Energy per tonne of good output (ISO 50006 indicator), whole line: furnace batches, idle holds and auxiliaries. The uncertainty is ASHRAE Guideline 14's fractional savings uncertainty at 68% confidence.</p></div></div>
+  <div class="kpis" id="mvKpis"></div>
+  <div class="grid2e">
+    <div class="card"><h3>Weekly SEC, kWh per good tonne</h3><div class="fig s" id="wkFig"><svg id="wk"></svg></div></div>
+    <div class="card"><h3>Daily energy vs good output, with the baseline</h3><div class="fig s" id="rgFig"><svg id="rg"></svg></div><div class="legend"><span><i style="background:var(--mute)"></i>baseline days</span><span><i style="background:var(--green)"></i>BatchBand days</span><span>line: baseline SEC × good tonnes</span></div></div>
+  </div>
+  <div class="grid2e mt">
+    <div class="card"><h3>Where the saving came from, per good tonne</h3><div id="bucket"></div><div class="note" id="assume"></div><h3 class="mt">What changed on the floor, per day</h3><div class="scroll"><table id="drv"></table></div></div>
+    <div class="card"><h3>A saving counts only if quality and output hold</h3><div class="scroll"><table id="guard"></table></div><div class="note" id="mvModel"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-health">
+  <div class="lead"><div><h2 id="hTitle">The same feeder data warns of failing heaters weeks early</h2><p>12 weeks of daily readings from the PowerTags already installed. No extra sensors. At full power each heater feeder draws about 167 A, so it is metered with a PowerTag Energy M250 (rated to 250 A); the F160 is for breakers up to 160 A. A heater element on F1 starts to fail in week 8; insulation on F2 starts wearing in week 6.</p></div></div>
+  <div class="grid2e">
+    <div class="card"><h3>F1 heater feeder: phase current imbalance, %</h3><div class="fig s" id="imbFig"><svg id="imb"></svg></div><p class="small" id="imbNote"></p></div>
+    <div class="card"><h3>F2 holding power at 860 °C, kW</h3><div class="fig s" id="holdFig"><svg id="hold"></svg></div><p class="small" id="holdNote"></p></div>
+  </div>
+  <div class="card mt"><h3>Phase currents on F1, last 10 days (A)</h3><div class="scroll"><table id="phtab"></table></div></div>
+</section>
+
+<section class="view" id="v-reports">
+  <div class="lead"><div><h2>What the owner, the accountant and the EU buyer receive</h2><p>Week 8 of the trial. The owner gets rupees per tonne by SKU; the accountant gets a TallyPrime voucher; exporters get a lot-level energy and emissions record.</p></div></div>
+  <div class="grid2e">
+    <div class="card"><h3>Weekly report: energy cost by SKU</h3><div class="scroll"><table id="sku"></table></div><h3 class="mt">Top losses this week</h3><div id="top3"></div></div>
+    <div class="card"><div class="lead" style="margin:0 0 6px"><h3>TallyPrime journal voucher (XML)</h3><button id="cpX">Copy XML</button></div><pre id="xml"></pre><p class="small">Posted to Tally's local XML server. Ledger and cost-centre names are examples; they are mapped to the plant's own chart of accounts at setup.</p></div>
+  </div>
+  <div class="card mt"><div class="lead" style="margin:0 0 6px"><div><h3>CBAM lot ledger, week 8 (CN 7318 15)</h3><p class="small">All-electric line, so direct emissions at this step are zero; indirect emissions at 0.675 tCO₂/MWh are shown for information. Gas-fired lines add metered fuel as direct emissions.</p></div><button id="cpL">Copy CSV</button></div>
+  <div class="scroll tall"><table id="ledger"></table></div></div>
+</section>
+
+<section class="view" id="v-upload">
+  <div class="lead"><div><h2>Fit a band on your own furnace data</h2><p>Paste a CSV of past batches or pick a file. Columns: batch_id, family, weight_kg, t_target, t_charge, t_init, soak_std_min, soak_actual_min, kwh. The model fits in your browser; nothing is uploaded.</p></div></div>
+  <div class="grid2e">
+    <div class="card"><div class="ctl" style="margin-top:0"><button id="loadSample">Load sample (weeks 1–4)</button><label class="btn" style="display:inline-flex;align-items:center">Choose CSV<input type="file" id="file" accept=".csv,text/csv" style="display:none"></label><button class="pri" id="fitBtn">Fit model</button></div>
+    <textarea id="csv" placeholder="batch_id,family,weight_kg,t_target,t_charge,t_init,soak_std_min,soak_actual_min,kwh" aria-label="CSV data"></textarea><p class="small" id="upMsg"></p></div>
+    <div class="card"><h3>Result</h3><div id="upRes" class="small">No data fitted yet.</div></div>
+  </div>
+  <div class="card mt"><div class="scroll tall"><table id="upTab"></table></div></div>
+</section>
+
+<section class="view" id="v-payback">
+  <div class="lead"><div><h2>Payback for your line</h2><p>Defaults are the reference line and the simulated saving above. Change any input. The installed cost still prices the heater feeders with PowerTag F160; they need the PowerTag M250, whose list price is to be confirmed (each ₹10,000 adds about 0.2 months).</p></div></div>
+  <div class="grid2e">
+    <div class="card"><div class="form">
+      <label>Good output, t/yr<input type="number" id="pT" value="3000" step="100"></label>
+      <label>Baseline SEC, kWh/t<input type="number" id="pS" value="450" step="5"></label>
+      <label>SEC reduction, %<input type="number" id="pR" value="9" step="0.5"></label>
+      <label>Tariff, ₹/kWh<input type="number" id="pF" value="6" step="0.1"></label>
+      <label>Installed cost, ₹ <span class="small">(heater-meter price to confirm)</span><input type="number" id="pI" value="381563" step="1000"></label>
+      <label>Running cost, ₹/yr<input type="number" id="pC" value="102000" step="1000"></label>
+      <label>Grid factor, tCO₂/MWh<input type="number" id="pG" value="0.675" step="0.005"></label>
+      <label>Business model<select id="pM"><option value="buy">Buy + subscribe</option><option value="share">Savings share, ₹0 upfront</option></select></label>
+    </div><button id="pReset" class="mt">Reset to trial result</button></div>
+    <div class="card"><div class="small">Payback</div><div class="res" id="pOut"></div><div class="kpis" id="pK"></div><div class="small" id="pWork"></div></div>
+  </div>
+</section>
+</main>
+<footer>Prototype for the Yuva Yodha Energy Tech Hackathon 2026 (Smart Manufacturing). All plant data on this page is synthetic, generated by the open-source BatchBand simulator with a fixed seed; hardware references are Schneider Electric PowerTag Energy and EcoStruxure Panel Server. Figures will be replaced by pilot metering.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const hhmm=m=>{m=Math.max(0,Math.min(1440,Math.round(m)));return String(Math.floor(m/60)%24+(m>=1440?24:0)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+let D, CFG, MODEL, state={lang:'hi',bb:1,alert:20,resp:5,clock:0,playing:false,speed:120,rule:'band',band:8,fix:215};
+
+/* ---------- engine: same maths as batchband/band_model.py ---------- */
+function solve(A,b){const n=b.length;A=A.map((r,i)=>[...r,b[i]]);
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];
+    if(Math.abs(A[c][c])<1e-12)continue;for(let r=0;r<n;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<=n;k++)A[r][k]-=f*A[c][k]}}
+  return A.map((r,i)=>Math.abs(r[i])<1e-12?0:r[n]/r[i])}
+function ols(X,y){const p=X[0].length,A=Array.from({length:p},()=>Array(p).fill(0)),v=Array(p).fill(0);
+  X.forEach((x,i)=>{for(let a=0;a<p;a++){v[a]+=x[a]*y[i];for(let c=0;c<p;c++)A[a][c]+=x[a]*x[c]}});return solve(A,v)}
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function makeModel(rows,fams,fullLoad){
+  const feat=(b,key)=>{const x=Array(2*fams.length+2).fill(0),j=fams.indexOf(b.family);x[j]=1;x[fams.length+j]=b.weight_kg/1000*(b.t_target-b.t_charge);x[x.length-2]=b.t_target-b.t_init;x[x.length-1]=b[key];return x};
+  let X=rows.map(b=>feat(b,'soak_actual_min')),y=rows.map(b=>b.kwh),c=ols(X,y);
+  let r=y.map((v,i)=>(v-dot(X[i],c))/dot(X[i],c)),md=median(r),mad=median(r.map(v=>Math.abs(v-md)))*1.4826;
+  const keep=r.map(v=>Math.abs(v-md)<3*mad);X=X.filter((_,i)=>keep[i]);y=y.filter((_,i)=>keep[i]);c=ols(X,y);
+  const rk=y.map((v,i)=>(v-dot(X[i],c))/dot(X[i],c)),mu=rk.reduce((a,b)=>a+b,0)/rk.length,sd=Math.sqrt(rk.reduce((a,b)=>a+(b-mu)**2,0)/rk.length);
+  const m={coef:c,fams,sigma:sd*100,nTrain:y.length,nTrim:rows.length-y.length,
+    predict:b=>dot(feat(b,'soak_std_min'),c),
+    verdict(b,band=CFG.band_pct){const pred=m.predict(b),dev=(b.kwh-pred)/pred,over=b.soak_actual_min-b.soak_std_min,load=b.weight_kg/fullLoad(b.family);
+      let col,why;
+      if(b.kwh>pred*(1+band)){col='red';why=over>=10?`Soak ran ${Math.round(over)} min over the ${b.soak_std_min} min standard`:b.t_init<600?`Restart from ${Math.round(b.t_init)} °C plus extra loss: check door and seals`:'Heat loss above budget: check door, seals or overshoot'}
+      else if(dev>CFG.amber_from_pct||load<CFG.underload_limit||over>=10){col='amber';why=load<CFG.underload_limit?`Underloaded: ${Math.round(load*100)}% of a full load`:over>=10?`Soak ${Math.round(over)} min over standard`:'Near the top of its band'}
+      else{col='green';why='Within budget'}
+      return {pred,dev,col,why,over:Math.max(0,b.kwh-pred)*CFG.tariff}}};
+  return m}
+
+/* ---------- boot ---------- */
+async function boot(){
+  try{D=window.BB_DATA||await (await fetch('data.json')).json()}catch(e){$('#loading').textContent='Could not load data.json. Open the self-contained build (dist/index.html) instead.';return}
+  CFG=D.config;const cols=D.batch_cols;D.batches=D.batch_rows.map(r=>Object.fromEntries(cols.map((c,i)=>[c,r[i]])));
+  const fams=Object.keys(CFG.families);
+  MODEL=makeModel(D.batches.filter(b=>b.period==='baseline'),fams,f=>CFG.families[f].w_range[1]);
+  $('#loading').remove();
+  initFloor();initBatches();initSavings();initHealth();initReports();initUpload();initPayback();
+  route();addEventListener('hashchange',route)}
+function route(){const v=(location.hash||'#floor').slice(1);const ok=['floor','batches','savings','health','reports','upload','payback'].includes(v)?v:'floor';
+  $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));
+  dispatchEvent(new Event('resize'))}
+
+/* ---------- small chart helpers ---------- */
+function chart(svg,draw){const ro=new ResizeObserver(()=>{const W=svg.clientWidth,H=svg.clientHeight;if(W&&H)svg.innerHTML=draw(W,H)});ro.observe(svg);return ()=>{const W=svg.clientWidth,H=svg.clientHeight;if(W&&H)svg.innerHTML=draw(W,H)}}
+const scale=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+function axes(W,H,m,x,y,xt,yt,xl,yl){let s='';yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
+  xt.forEach(v=>{s+=`<text x="${x(v)}" y="${H-m.b+16}" text-anchor="middle">${xl?xl(v):v}</text>`});if(yl)s+=`<text x="${m.l}" y="${m.t-8}" >${yl}</text>`;return s}
+
+/* ---------- 1. shop floor replay ---------- */
+const MSG={en:(f,t,m,rs)=>`Furnace ${f} idle at ${t}°C for ${m} min. ₹${rs} lost so far. Load the next batch.`,
+ hi:(f,t,m,rs)=>`भट्टी ${f} ${m} मिनट से ${t}°C पर खाली है। अब तक ₹${rs} का नुकसान। अगला बैच लोड करें।`,
+ pa:(f,t,m,rs)=>`ਭੱਠੀ ${f} ${m} ਮਿੰਟ ਤੋਂ ${t}°C ਤੇ ਖਾਲੀ ਹੈ। ਹੁਣ ਤੱਕ ₹${rs} ਦਾ ਨੁਕਸਾਨ। ਅਗਲਾ ਬੈਚ ਲੋਡ ਕਰੋ।`};
+const ACK={en:{load:'Supervisor loaded the next batch.',setback:'Next batch not ready: furnace put on setback.',nuis:'Normal changeover: nuisance alarm.'},hi:{load:'सुपरवाइज़र ने अगला बैच लोड किया।',setback:'अगला बैच तैयार नहीं: भट्टी सेटबैक पर।',nuis:'सामान्य बदलाव: बेवजह अलार्म।'},pa:{load:'ਸੁਪਰਵਾਈਜ਼ਰ ਨੇ ਅਗਲਾ ਬੈਚ ਲੋਡ ਕੀਤਾ।',setback:'ਅਗਲਾ ਬੈਚ ਤਿਆਰ ਨਹੀਂ: ਭੱਠੀ ਸੈੱਟਬੈਕ ਤੇ।',nuis:'ਆਮ ਬਦਲਾਅ: ਬੇਵਜ੍ਹਾ ਅਲਾਰਮ।'}};
+let TL;
+function buildTimeline(){const out={};const A=state.alert,R=state.resp;
+  for(const f of Object.keys(D.replay)){let t=0;const seg=[];const ev=D.replay[f];
+    ev.forEach((e,k)=>{
+      if(e.type==='batch'){const v=MODEL.verdict({family:e.family,weight_kg:e.weight_kg,t_target:e.t_target,t_charge:e.t_charge,t_init:e.t_init,soak_std_min:e.soak_std_min,soak_actual_min:e.soak_min,kwh:e.kwh});
+        const hk=(e.kwh-0.43*e.soak_min)/(e.heat_min/60);
+        seg.push({k:'heat',s:t,e:t+e.heat_min,kw:hk,b:e,v,t0:e.t_init,t1:e.t_target});t+=e.heat_min;
+        seg.push({k:'soak',s:t,e:t+e.soak_min,kw:25.8,b:e,v,t0:e.t_target,t1:e.t_target});t+=e.soak_min;
+        seg.push({k:'unload',s:t,e:t+e.unload_min,kw:8,b:e,v,done:true,t0:e.t_target,t1:e.t_target-60});t+=e.unload_min}
+      else if(e.type==='changeover'){
+        // normal changeover: hot and empty but not waste. The hooter clock starts here.
+        const held=ev[k+1]&&ev[k+1].type==='idle';
+        const g={k:'change',s:t,e:t+e.min,kw:CFG.holding_kw,c:e.min};
+        if(state.bb&&!held&&e.min>=A){g.hootAt=t+A;g.nuis=true}
+        seg.push(g);t+=e.min}
+      else{const raw=e.raw_min,c=e.changeover_min,start=t-c,act=Math.max(0,A+R-c);
+        const hootAt=state.bb&&c+raw>=A?start+A:null;
+        if(!state.bb||raw<=act){seg.push({k:'idle',s:t,e:t+raw,kw:CFG.holding_kw,raw,c,hootAt});t+=raw}
+        else if(e.next_ready){seg.push({k:'idle',s:t,e:t+act,kw:CFG.holding_kw,raw,c,hootAt,ack:'load',act});t+=act}
+        else{seg.push({k:'idle',s:t,e:t+act,kw:CFG.holding_kw,raw,c,hootAt,ack:'setback',act});seg.push({k:'setback',s:t+act,e:t+raw,kw:CFG.holding_kw*(1-CFG.setback_saving),raw});t+=raw}}});
+    out[f]=seg.filter(s=>s.s<1440)}
+  TL=out}
+function idleStats(upTo){let lost=0,base=0,alerts=0,nuis=0,freed=0;
+  for(const f of Object.keys(D.replay))for(const e of D.replay[f])if(e.type==='idle'){base+=e.raw_min*CFG.holding_kw/60}
+  for(const f in TL)for(const s of TL[f]){if(s.hootAt!=null&&s.hootAt<=upTo){alerts++;if(s.nuis)nuis++}
+    if(s.s>=upTo)continue;const dur=Math.min(s.e,upTo)-s.s;if(s.k==='idle'||s.k==='setback')lost+=dur*s.kw/60;
+    if(s.ack==='load'&&s.e<=upTo)freed+=s.raw-s.act}
+  return {lost,base,alerts,nuis,freed}}
+function initFloor(){
+  const seg=(id,key,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset[key])});
+  seg('#speed','s',v=>state.speed=+v);seg('#lang','l',v=>{state.lang=v;renderFloor()});seg('#bbmode','m',v=>{state.bb=+v;buildTimeline();renderFloor()});
+  $('#alertMin').oninput=e=>{state.alert=+e.target.value;$('#alertOut').textContent=state.alert+' min';buildTimeline();renderFloor()};
+  $('#respMin').oninput=e=>{state.resp=+e.target.value;$('#respOut').textContent=state.resp+' min';buildTimeline();renderFloor()};
+  $('#clock').oninput=e=>{state.clock=+e.target.value;renderFloor()};
+  $('#play').onclick=()=>{state.playing=!state.playing;if(state.playing&&state.clock>=1440)state.clock=0;$('#play').textContent=state.playing?'Pause':'Play day';if(state.playing){last=performance.now();requestAnimationFrame(tick)}};
+  buildTimeline();state.clock=600;renderFloor=mkFloor();renderFloor()}
+let last=0,renderFloor=()=>{};
+function tick(now){if(!state.playing)return;const dt=(now-last)/1000;last=now;state.clock=Math.min(1440,state.clock+dt*state.speed);if(state.clock>=1440){state.playing=false;$('#play').textContent='Replay day'}renderFloor();if(state.playing)requestAnimationFrame(tick)}
+function mkFloor(){
+  const redraw=chart($('#trace'),(W,H)=>{const m={l:44,r:12,t:22,b:26},fs=Object.keys(TL),bh=(H-m.t-m.b-14)/fs.length,x=scale(0,1440,m.l,W-m.r);let s='';
+    fs.forEach((f,i)=>{const top=m.t+i*(bh+14),y=scale(0,130,top+bh,top);
+      s+=`<text class="lab" x="${m.l+6}" y="${top+12}" style="font-weight:600;fill:var(--ink)">Furnace ${f.slice(1)}</text>`;
+      [0,60,120].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`+`<text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+      TL[f].forEach(g=>{const x0=x(g.s),x1=x(Math.min(g.e,1440));if(g.k==='change')s+=`<rect x="${x0}" y="${top}" width="${Math.max(1,x1-x0)}" height="${bh}" fill="var(--mute)" opacity=".10"/>`;if(g.k==='idle')s+=`<rect x="${x0}" y="${top}" width="${Math.max(1,x1-x0)}" height="${bh}" fill="var(--amber)" opacity=".18"/>`;if(g.k==='setback')s+=`<rect x="${x0}" y="${top}" width="${Math.max(1,x1-x0)}" height="${bh}" fill="var(--blue)" opacity=".14"/>`});
+      let p='',q='';TL[f].forEach(g=>{const a=x(g.s),b=x(Math.min(g.e,1440)),yy=y(g.kw);p+=`${p?'L':'M'}${a},${yy}L${b},${yy}`;if(g.s<state.clock){const bc=x(Math.min(g.e,state.clock,1440));q+=`${q?'L':'M'}${a},${yy}L${bc},${yy}`}});
+      s+=`<path d="${p}" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="${q}" fill="none" stroke="var(--green)" stroke-width="2"/>`});
+    for(let h=0;h<=24;h+=(W<520?6:3))s+=`<text x="${x(h*60)}" y="${H-6}" text-anchor="middle">${String(h).padStart(2,'0')}:00</text>`;
+    s+=`<line x1="${x(state.clock)}" x2="${x(state.clock)}" y1="${m.t-6}" y2="${H-m.b+4}" stroke="var(--ink)" stroke-width="1.5"/><text x="${Math.min(x(state.clock)+4,W-40)}" y="${m.t-8}" style="fill:var(--ink);font-weight:600">${hhmm(state.clock)}</text>`;
+    return s});
+  return function(){const c=state.clock;$('#clock').value=Math.round(c);$('#clockOut').textContent=hhmm(c);redraw();
+    const st=idleStats(c),full=idleStats(1440),saved=full.base-full.lost;
+    $('#floorKpis').innerHTML=[
+      ['Idle energy so far',fmt(st.lost)+' kWh',''],
+      ['Idle energy, full day',fmt(full.lost)+' kWh',state.bb?`vs ${fmt(full.base)} without BatchBand`:'no alerts'],
+      ['Saved today',state.bb?fmt(saved)+' kWh':'0 kWh',state.bb?'≈ ₹'+fmt(saved*CFG.tariff)+' on this line':'turn BatchBand on'],
+      ['Hooter alerts',String(st.alerts),st.nuis?`${st.nuis} on normal changeovers (nuisance)`:'none on normal changeovers'],
+      ['Furnace time freed',fmt(full.freed)+' min','next batch loaded sooner']].map((k,i)=>`<div class="kpi ${i===2&&state.bb?'g':''}"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+    const cls=state.lang==='hi'?'hi':state.lang==='pa'?'pa':'';
+    $('#furnCards').innerHTML=Object.keys(TL).map(f=>{const g=TL[f].find(s=>s.s<=c&&c<s.e)||{k:'off'};
+      const lbl={heat:'Heating',soak:'Soaking',unload:'Quench & unload',change:'Changeover (normal)',idle:'Idle, hot and empty',setback:'Setback',off:'Off'}[g.k];
+      let temp=g.k==='idle'||g.k==='change'?860:g.k==='setback'?700:g.t0!=null?g.t0+(g.t1-g.t0)*Math.min(1,(c-g.s)/(g.e-g.s)):40;
+      let body='';
+      if(g.b){const bs=TL[f].filter(s=>s.b===g.b),used=bs.reduce((a,s)=>a+Math.max(0,Math.min(c,s.e)-s.s)*s.kw/60,0),pred=g.v.pred,pct=Math.min(130,used/pred*100),up=(1+CFG.band_pct)*100;
+        body=`<div class="small">Batch ${esc(g.b.id)} · ${esc(g.b.sku)} · ${fmt(g.b.weight_kg)} kg · charged into ${Math.round(g.b.t_init)} °C</div>
+        <div class="meter" title="energy used vs budget"><i class="${used>pred*(1+CFG.band_pct)?'o':''}" style="width:${pct/130*100}%"></i><s style="left:${100/130*100}%"></s><s style="left:${up/130*100}%;opacity:.4"></s></div>
+        <div class="row small"><span>${fmt(used)} of ${fmt(pred)} kWh budget</span><span>band to ${fmt(pred*(1+CFG.band_pct))}</span></div>`}
+      else if(g.k==='idle'||g.k==='change'){const since=Math.floor(c-g.s+(g.k==='idle'?g.c:0)),m=g.k==='idle'?Math.floor(c-g.s):0,rs=Math.round(m*g.kw/60*CFG.tariff);const hoot=g.hootAt!=null&&c>=g.hootAt;
+        body=`<div class="small">${since} min since unload${g.k==='idle'?` · ${m} min past the normal changeover · ₹${rs} wasted so far`:' · normal changeover, not waste'}</div>`+(hoot?`<div class="al hoot ${cls}" style="margin-top:8px">${horn(true)}${esc(MSG[state.lang](f.slice(1),860,since,Math.round(Math.max(0,since-CFG.change_max)*g.kw/60*CFG.tariff)))}${g.nuis?`<div class="small" style="margin-top:4px">${esc(ACK[state.lang].nuis)}</div>`:''}</div>`:'')}
+      else if(g.k==='setback')body=`<div class="small">Held at setback until the next batch is ready: half the holding power.</div>`;
+      return `<div class="fc"><div class="row"><b style="font:600 18px 'Inter Tight',Inter,system-ui,sans-serif">Furnace ${f.slice(1)}</b><span class="st ${g.k}">${lbl}</span></div>
+      <div class="row" style="margin-top:8px"><span class="big">${Math.round(g.kw||0)} <span style="font-size:15px">kW</span></span><span class="big" style="color:var(--mute)">${Math.round(temp)} <span style="font-size:15px">°C</span></span></div>${body}</div>`}).join('');
+    const ev=[];for(const f in TL)for(const g of TL[f]){
+      if(g.k==='unload'&&g.s<=c)ev.push({t:g.s,h:`<div class="al ${g.v.col==='red'?'red':''}"><time>${hhmm(g.s)}</time><b>${esc(g.b.id)}</b> ${esc(g.b.sku)} · <span class="pill ${g.v.col}">${g.v.col}</span> ${esc(g.v.why)} · ${g.v.dev>=0?'+':''}${(g.v.dev*100).toFixed(1)}% vs budget</div>`});
+      if(g.hootAt!=null&&g.hootAt<=c){const rs=Math.round(Math.max(0,state.alert-CFG.change_max)*g.kw/60*CFG.tariff);ev.push({t:g.hootAt,h:`<div class="al hoot ${cls}"><time>${hhmm(g.hootAt)}</time>${horn(false)}${esc(MSG[state.lang](f.slice(1),860,state.alert,rs))}${g.nuis?`<div class="small" style="margin-top:4px">${esc(ACK[state.lang].nuis)}</div>`:''}${g.ack&&g.e<=c?`<div class="small" style="margin-top:4px">${hhmm(g.e)} · ${esc(ACK[state.lang][g.ack])}</div>`:''}</div>`})}}
+    ev.sort((a,b)=>b.t-a.t);$('#feed').innerHTML=ev.length?ev.slice(0,40).map(e=>e.h).join(''):'<div class="small">Nothing yet. Press Play day, or drag the clock.</div>'}}
+const horn=l=>`<svg class="horn ${l?'live':''}" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l6-4v12l-6-4H3z" fill="var(--amber)"/><path d="M14.5 6.5a5 5 0 0 1 0 7M16.5 4.5a8 8 0 0 1 0 11" stroke="var(--amber)" stroke-width="1.6" fill="none"/></svg>`;
+
+/* ---------- 2. batch verdicts ---------- */
+function initBatches(){
+  const seg=$('#rule');seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#rule button').forEach(x=>x.classList.toggle('on',x===b));state.rule=b.dataset.r;draw()};
+  $('#bandPct').oninput=e=>{state.band=+e.target.value;$('#bandOut').textContent=state.band+'%';draw();table()};
+  $('#fixLim').oninput=e=>{state.fix=+e.target.value;$('#fixOut').textContent=state.fix+' kWh';draw()};
+  const T=D.test;const flag=b=>state.rule==='band'?b.kwh>MODEL.predict(b)*(1+state.band/100):b.kwh>state.fix;
+  const redraw=chart($('#h1'),(W,H)=>{const m={l:46,r:14,t:22,b:34},ws=T.map(b=>b.weight_kg),ks=T.map(b=>b.kwh);
+    const x=scale(Math.min(...ws)-15,Math.max(...ws)+15,m.l,W-m.r),y=scale(60,Math.max(260,Math.max(...ks)+15),H-m.b,m.t);
+    let s=axes(W,H,m,x,y,W<520?[250,400,550]:[250,300,350,400,450,500,550],[100,150,200,250],null,'kWh per batch');s+=`<text x="${W-m.r}" y="${H-4}" text-anchor="end">batch weight, kg</text>`;
+    if(state.rule==='band')T.forEach(b=>{const p=MODEL.predict(b),u=p*(1+state.band/100),l=p*(1-state.band/100);s+=`<rect x="${x(b.weight_kg)-3}" y="${y(u)}" width="6" height="${y(l)-y(u)}" rx="2" fill="var(--line)"/>`});
+    else s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(state.fix)}" y2="${y(state.fix)}" stroke="var(--red)" stroke-dasharray="5 4"/><text class="lab" x="${W-m.r-4}" y="${y(state.fix)-6}" text-anchor="end" style="fill:var(--red)">fixed limit ${state.fix} kWh</text>`;
+    T.forEach(b=>{const cx=x(b.weight_kg),cy=y(b.kwh);s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="${b.w?'#f08a24':'var(--green)'}"/>`;if(flag(b))s+=`<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="var(--red)" stroke-width="2"/>`});
+    return s});
+  function draw(){redraw();const tp=T.filter(b=>b.w&&flag(b)).length,fa=T.filter(b=>!b.w&&flag(b)).length,missed=T.filter(b=>b.w&&!flag(b)).reduce((a,b)=>a+(b.kwh-MODEL.predict(b)),0);
+    $('#h1Score').innerHTML=`<div><b style="color:${tp===6?'var(--green)':'var(--red)'}">${tp} / 6</b><span>wasteful batches caught</span></div><div><b>${fa}</b><span>false alarms</span></div><div><b>${fmt(Math.max(0,missed))}</b><span>kWh of waste missed</span></div>`}
+  const mc=D.results.h1.monte_carlo_50_days;
+  $('#mc').innerHTML=`<table><thead><tr><th>Rule</th><th class="n">Caught</th><th class="n">Recall</th><th class="n">False alarms</th></tr></thead><tbody>
+  <tr><td>BatchBand, band ±8%</td><td class="n">${mc.band_red.caught} / ${mc.band_red.wasteful}</td><td class="n">${mc.band_red.recall_pct}%</td><td class="n">${mc.band_red.false_alarms}</td></tr>
+  <tr><td>Fixed limit, 215 kWh</td><td class="n">${mc.fixed.caught} / ${mc.fixed.wasteful}</td><td class="n">${mc.fixed.recall_pct}%</td><td class="n">${mc.fixed.false_alarms}</td></tr></tbody></table>`;
+  const c=MODEL.coef,n=MODEL.fams.length;
+  $('#coef').innerHTML=`<table><thead><tr><th>Family</th><th class="n">Base kWh</th><th class="n">kWh per t·K</th></tr></thead><tbody>${MODEL.fams.map((f,i)=>`<tr><td>${esc(CFG.families[f].label)}</td><td class="n">${c[i].toFixed(1)}</td><td class="n">${c[n+i].toFixed(3)}</td></tr>`).join('')}</tbody></table>
+  <p class="small" style="margin-top:8px">Shared terms: reheat ${c[2*n].toFixed(3)} kWh per °C of furnace cooling, soak ${c[2*n+1].toFixed(3)} kWh per minute. Residual spread ${MODEL.sigma.toFixed(1)}% on ${MODEL.nTrain} batches (${MODEL.nTrim} outliers trimmed).</p>`;
+  const rep=D.batches.filter(b=>b.period==='reporting');
+  function table(){const f=$('#vf').value,q=$('#vs').value.toLowerCase();const rows=rep.map(b=>({b,v:MODEL.verdict(b,state.band/100)})).filter(r=>(f==='all'||r.v.col===f)&&(!q||(r.b.sku+r.b.batch_id).toLowerCase().includes(q)));
+    const cnt={red:0,amber:0,green:0};rep.forEach(b=>cnt[MODEL.verdict(b,state.band/100).col]++);
+    $('#btab').innerHTML=rows.slice(0,300).map(({b,v})=>`<tr><td>${esc(b.batch_id)}</td><td>${esc(b.sku)}</td><td class="n">${fmt(b.weight_kg)}</td><td class="n">${fmt(b.t_init)}</td><td class="n">${fmt(v.pred,1)}</td><td class="n">${fmt(b.kwh,1)}</td><td class="n">${v.dev>=0?'+':''}${(v.dev*100).toFixed(1)}%</td><td><span class="pill ${v.col}">${v.col}</span> ${esc(v.why)}</td><td class="n">${v.col==='red'?'₹'+fmt(v.over):''}</td></tr>`).join('');
+    $('#bcount').textContent=`${rows.length} shown${rows.length>300?' (first 300)':''} · weeks 5–8: ${cnt.red} red, ${cnt.amber} amber, ${cnt.green} green of ${rep.length} batches`}
+  $('#vf').onchange=table;$('#vs').oninput=table;draw();table()}
+
+/* ---------- 3. savings ---------- */
+function initSavings(){const h=D.results.h3,days=D.days;
+  $('#mvTitle').textContent=`In simulation, energy per good tonne fell ${h.savings_pct.toFixed(1)}% ± ${h.savings_pct_plusminus.toFixed(1)}%, from ${fmt(h.sec_baseline,1)} to ${fmt(h.sec_reporting,1)} kWh/t, with quality held`;
+  $('#mvKpis').innerHTML=[['Baseline SEC, weeks 1–4',fmt(h.sec_baseline,1)+' kWh/t',''],['SEC with BatchBand, weeks 5–8',fmt(h.sec_reporting,1)+' kWh/t','g'],['Simulated saving (±1σ)',h.savings_pct.toFixed(1)+'% ± '+h.savings_pct_plusminus.toFixed(1)+'%','g'],['Energy saved in 4 weeks',fmt(h.savings_kwh)+' kWh',''],['Guardrails',h.guardrails_ok?'All held':'Breached',h.guardrails_ok?'g':'r']].map(k=>`<div class="kpi ${k[2]}"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+  const B0=h.buckets,cutIdle=B0.idle_kwh.baseline_per_t-B0.idle_kwh.reporting_per_t+B0.aux_kwh.baseline_per_t-B0.aux_kwh.reporting_per_t,cutBatch=B0.batch_kwh.baseline_per_t-B0.batch_kwh.reporting_per_t,A0=D.assumptions,V=D.validation;
+  $('#assume').innerHTML=`<b>What is simulated and what is assumed.</b> ${fmt(cutIdle,1)} kWh/t of the cut (idle holds and the auxiliaries left running during them) comes from the hooter itself: the simulator applies the alert, a ${CFG.response_min}-minute response and a 1-in-10 ignored alert to each hold. The other ${fmt(cutBatch,1)} kWh/t (batches) comes from stated behaviour assumptions, not from the alerts: over-soak ${A0.oversoak_p[0]}% → ${A0.oversoak_p[1]}% of batches, extra losses ${A0.excess_p[0]}% → ${A0.excess_p[1]}%, underloading ${A0.underload_p[0]}% → ${A0.underload_p[1]}%, cold restarts ${A0.cold_start_p[0]}% → ${A0.cold_start_p[1]}%. A pilot replaces these with measured behaviour.`+(V?` <b>Independent check:</b> on a separate physics-based plant where operators act on ${Math.round(V.compliance*100)}% of alerts, SEC fell ${(V.secSaving*100).toFixed(1)}% against the same plant with no alerts, and the shop's own meters would measure ${(V.estSecSaving*100).toFixed(1)}% ± ${(V.secFsuAbs*100).toFixed(1)}% (<a href="../validation/tests.html">validation report</a>).`:'');
+  chart($('#wk'),(W,H)=>{const m={l:40,r:10,t:22,b:26},w=h.weekly,x=i=>m.l+(i+.5)*(W-m.l-m.r)/w.length,bw=Math.min(46,(W-m.l-m.r)/w.length*.62),y=scale(300,Math.max(...w.map(r=>r.sec))+20,H-m.b,m.t);
+    let s=axes(W,H,m,x,y,[],[300,350,400,450],null,'kWh/t');w.forEach((r,i)=>{s+=`<rect x="${x(i)-bw/2}" y="${y(r.sec)}" width="${bw}" height="${H-m.b-y(r.sec)}" rx="3" fill="${r.period==='baseline'?'var(--mute)':'var(--green)'}" opacity="${r.period==='baseline'?.55:1}"/><text x="${x(i)}" y="${y(r.sec)-5}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${Math.round(r.sec)}</text><text x="${x(i)}" y="${H-8}" text-anchor="middle">W${r.week}</text>`});
+    const xs=x(3.5);s+=`<line x1="${xs+bw/2+4}" x2="${xs+bw/2+4}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="3 3" transform="translate(${-(bw/2+4)},0)"/><text class="lab" x="${xs+6}" y="${m.t+10}" style="fill:var(--ink)">alerts live →</text>`;return s});
+  chart($('#rg'),(W,H)=>{const m={l:46,r:12,t:22,b:30},xs=days.map(d=>d.good_tonnes),ys=days.map(d=>d.total_kwh),x=scale(Math.min(...xs)-.2,Math.max(...xs)+.2,m.l,W-m.r),y=scale(Math.min(...ys)-150,Math.max(...ys)+100,H-m.b,m.t);
+    const t0=Math.ceil(Math.min(...xs)*2)/2;let xt=[];for(let v=t0;v<=Math.max(...xs);v+=.5)xt.push(+v.toFixed(1));const yt=[];for(let v=Math.ceil((Math.min(...ys)-150)/250)*250;v<=Math.max(...ys)+100;v+=250)yt.push(v);
+    let s=axes(W,H,m,x,y,W<520?xt.filter((_,i)=>i%2==0):xt,yt,null,'kWh per day');s+=`<text x="${W-m.r}" y="${H-4}" text-anchor="end">good tonnes per day</text>`;
+    const k=h.model.sec,x0=Math.min(...xs)-.2,x1=Math.max(...xs)+.2;s+=`<line x1="${x(x0)}" y1="${y(k*x0)}" x2="${x(x1)}" y2="${y(k*x1)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    days.forEach(d=>s+=`<circle cx="${x(d.good_tonnes)}" cy="${y(d.total_kwh)}" r="4.5" fill="${d.period==='baseline'?'var(--mute)':'var(--green)'}" opacity=".85"/>`);return s});
+  const B=h.buckets,lab={idle_kwh:'Idle holds',aux_kwh:'Auxiliaries',batch_kwh:'Furnace batches (soak, restarts, loading, losses)'};
+  const mx=Math.max(...Object.values(B).map(v=>v.baseline_per_t-v.reporting_per_t));
+  $('#bucket').innerHTML=`<table><thead><tr><th>Bucket</th><th class="n">Before</th><th class="n">After</th><th class="n">Cut, kWh/t</th><th style="width:30%"></th></tr></thead><tbody>${Object.entries(B).map(([k,v])=>{const d=v.baseline_per_t-v.reporting_per_t;return `<tr><td>${lab[k]}</td><td class="n">${v.baseline_per_t}</td><td class="n">${v.reporting_per_t}</td><td class="n"><b>${d.toFixed(1)}</b></td><td><div style="height:10px;border-radius:5px;background:var(--green);width:${Math.max(2,d/mx*100)}%"></div></td></tr>`}).join('')}</tbody></table>`;
+  const dl={idle_holds:'Idle holds',cold_starts:'Cold restarts',oversoak_min:'Over-soak minutes',underloaded:'Underloaded batches',batches:'Batches run'};
+  $('#drv').innerHTML=`<thead><tr><th>Per day</th><th class="n">Weeks 1–4</th><th class="n">Weeks 5–8</th></tr></thead><tbody>${Object.entries(h.drivers).map(([k,v])=>`<tr><td>${dl[k]}</td><td class="n">${k==='oversoak_min'?Math.round(v.baseline_per_day):v.baseline_per_day}</td><td class="n">${k==='oversoak_min'?Math.round(v.reporting_per_day):v.reporting_per_day}</td></tr>`).join('')}</tbody>`;
+  const g=h.guardrails;$('#guard').innerHTML=`<thead><tr><th>Guardrail</th><th class="n">Before</th><th class="n">After</th><th>Rule</th></tr></thead><tbody>
+  <tr><td>Hardness rejection</td><td class="n">${g.reject_pct.baseline}%</td><td class="n">${g.reject_pct.reporting}%</td><td>no more than +0.2 pp</td></tr>
+  <tr><td>Good tonnes per day</td><td class="n">${g.good_t_per_day.baseline}</td><td class="n">${g.good_t_per_day.reporting}</td><td>at least 97% of baseline</td></tr>
+  <tr><td>Batches soaked below standard</td><td class="n">${g.soak_below_std.baseline}</td><td class="n">${g.soak_below_std.reporting}</td><td>must be zero</td></tr></tbody>`;
+  $('#mvModel').textContent=`Baseline: SEC over ${h.model.n_days} monitor-only days, ${fmt(h.model.sec,1)} kWh/t; day-to-day CV(RMSE) ${h.model.cv_rmse_pct.toFixed(1)}%, NMBE ${h.model.nmbe_pct.toFixed(1)}% (ASHRAE Guideline 14 limits: 15% and ±5%). Adjusted baseline = baseline SEC × reporting-period good tonnes. Fractional savings uncertainty ${h.fsu_pct}% at 68% confidence (G14 limit: 50%). A straight-line kWh-vs-tonnes fit is not used: output only varies 10 ± 0.5 t a day, and that fit gives a negative intercept (${fmt(h.model.line_fit_intercept)} kWh at zero output), which is physically impossible.`}
+
+/* ---------- 4. health ---------- */
+function initHealth(){const R=D.health,a=D.results.h4;
+  const line=(svg,key,thr,col,unit,rel)=>chart(svg,(W,H)=>{const m={l:40,r:12,t:20,b:28},v=R.map(r=>r[key]),x=scale(1,R.length,m.l,W-m.r),lo=Math.min(...v,thr)*.95,hi=Math.max(...v,thr)*1.06,y=scale(lo,hi,H-m.b,m.t);
+    const yt=[];const st=(hi-lo)>8?2:(hi-lo)>3?1:.5;for(let t=Math.ceil(lo/st)*st;t<=hi;t+=st)yt.push(+t.toFixed(1));
+    let s=axes(W,H,m,x,y,[],yt.length>6?yt.filter((_,i)=>i%2==0):yt,null,unit);for(let w=1;w<=12;w+=(W<520?2:1))s+=`<text x="${x((w-1)*6+3.5)}" y="${H-8}" text-anchor="middle">W${w}</text>`;
+    s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(thr)}" y2="${y(thr)}" stroke="var(--red)" stroke-dasharray="5 4"/><text class="lab" x="${m.l+4}" y="${y(thr)-6}" style="fill:var(--red)">alert ${rel}</text>`;
+    s+=`<path d="${v.map((t,i)=>(i?'L':'M')+x(i+1)+','+y(t)).join('')}" fill="none" stroke="${col}" stroke-width="2"/>`;
+    const al=key==='f1_imbalance_pct'?a.f1_phase_imbalance_alert:a.f2_holding_drift_alert;if(al){const i=al.day-1;s+=`<circle cx="${x(al.day)}" cy="${y(v[i])}" r="6" fill="none" stroke="var(--red)" stroke-width="2"/><text class="lab" x="${x(al.day)-8}" y="${y(v[i])-10}" text-anchor="end" style="fill:var(--ink);font-weight:600">alert, week ${al.week}</text>`}
+    return s});
+  line($('#imb'),'f1_imbalance_pct',5,'var(--green)','%','5%');
+  const ref=R.slice(0,24).reduce((s,r)=>s+r.f2_holding_kw,0)/24;line($('#hold'),'f2_holding_kw',+(ref*1.05).toFixed(2),'var(--blue)','kW','+5% vs weeks 1–4');
+  $('#imbNote').textContent=`Healthy imbalance ${a.f1_healthy_imbalance_pct}%. The element starts to fail at the start of week 8; the 3-day average crosses 5% on day ${a.f1_phase_imbalance_alert.day} (week ${a.f1_phase_imbalance_alert.week}). Action: inspect heater bank before it fails open and a batch is under-hardened.`;
+  $('#holdNote').textContent=`Holding power for an empty furnace rises as insulation or the door seal wears. The 3-day average crosses +5% in week ${a.f2_holding_drift_alert.week}. Action: plan a reline at the next shutdown; each extra kW held costs about ₹${fmt(CFG.tariff*24*300)} a year.`;
+  const t=R.slice(-10);$('#phtab').innerHTML=`<thead><tr><th>Day</th><th class="n">L1</th><th class="n">L2</th><th class="n">L3</th><th class="n">Imbalance</th></tr></thead><tbody>${t.map(r=>`<tr><td>W${r.week} · day ${r.day}</td><td class="n">${r.f1_i_l1}</td><td class="n">${r.f1_i_l2}</td><td class="n">${r.f1_i_l3}</td><td class="n" style="color:${r.f1_imbalance_pct>5?'var(--red)':'inherit'}">${r.f1_imbalance_pct}%</td></tr>`).join('')}</tbody>`}
+
+/* ---------- 5. reports ---------- */
+function initReports(){const S=D.cost_by_sku,L=D.ledger;
+  const avg=S.reduce((a,r)=>a+r.rs,0)/S.reduce((a,r)=>a+r.tonnes,0);
+  $('#sku').innerHTML=`<thead><tr><th>SKU</th><th class="n">Tonnes</th><th class="n">kWh</th><th class="n">₹</th><th class="n">₹ per t</th></tr></thead><tbody>${S.map(r=>`<tr><td>${esc(r.sku)}</td><td class="n">${r.tonnes}</td><td class="n">${fmt(r.kwh)}</td><td class="n">${fmt(r.rs)}</td><td class="n" style="color:${r.rs_per_t>avg*1.08?'var(--red)':'inherit'}">${fmt(r.rs_per_t)}</td></tr>`).join('')}</tbody>`;
+  const w8=D.batches.filter(b=>b.week===8).map(b=>({b,v:MODEL.verdict(b)}));const os=w8.reduce((a,r)=>a+Math.max(0,r.b.soak_actual_min-r.b.soak_std_min),0);
+  const red=w8.filter(r=>r.v.col==='red'),ul=w8.filter(r=>r.b.weight_kg<CFG.underload_limit*CFG.families[r.b.family].w_range[1]);const d8=D.days.filter(d=>d.week===8);
+  $('#top3').innerHTML=`<ol style="margin:0;padding-left:20px"><li>Idle holds: ${fmt(d8.reduce((a,d)=>a+d.idle_kwh,0))} kWh, ₹${fmt(d8.reduce((a,d)=>a+d.idle_kwh,0)*CFG.tariff)} this week</li><li>Over-soak: ${fmt(os)} minutes beyond standard across ${w8.length} batches</li><li>${red.length} red batches, ₹${fmt(red.reduce((a,r)=>a+r.v.over,0))} over budget; ${ul.length} underloaded batches</li></ol>`;
+  const xml=buildXml(S);$('#xml').textContent=xml.replace(/></g,'>\n<');
+  const csv=Object.keys(L[0]).join(',')+'\n'+L.map(r=>Object.values(r).join(',')).join('\n');
+  $('#ledger').innerHTML=`<thead><tr>${['Lot','SKU','CN code','Batches','Tonnes','Electricity MWh','Direct tCO₂','Indirect tCO₂','Indirect kg/t'].map((h,i)=>`<th class="${i>2?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r.lot)}</td><td>${esc(r.sku)}</td><td>${esc(r.cn_code)}</td><td class="n">${r.batches}</td><td class="n">${r.tonnes}</td><td class="n">${r.electricity_mwh}</td><td class="n">${r.direct_tco2}</td><td class="n">${r.indirect_tco2}</td><td class="n">${r.indirect_kgco2_per_t}</td></tr>`).join('')}</tbody>`;
+  const cp=(id,txt)=>$(id).onclick=async()=>{try{await navigator.clipboard.writeText(txt);$(id).textContent='Copied'}catch(e){$(id).textContent='Copy blocked: select the text'}setTimeout(()=>$(id).textContent=id==='#cpX'?'Copy XML':'Copy CSV',1800)};
+  cp('#cpX',xml);cp('#cpL',csv)}
+function buildXml(S){const tot=S.reduce((a,r)=>a+r.rs,0),e=esc;
+  return `<ENVELOPE><HEADER><TALLYREQUEST>Import Data</TALLYREQUEST></HEADER><BODY><IMPORTDATA><REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME><STATICVARIABLES><SVCURRENTCOMPANY>Reference Fasteners Pvt Ltd</SVCURRENTCOMPANY></STATICVARIABLES></REQUESTDESC><REQUESTDATA><TALLYMESSAGE xmlns:UDF="TallyUDF"><VOUCHER VCHTYPE="Journal" ACTION="Create"><DATE>20261205</DATE><VOUCHERTYPENAME>Journal</VOUCHERTYPENAME><NARRATION>BatchBand weekly energy cost by SKU</NARRATION><ALLLEDGERENTRIES.LIST><LEDGERNAME>Power &amp; Fuel - Heat Treatment</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-${tot.toFixed(2)}</AMOUNT><CATEGORYALLOCATIONS.LIST><CATEGORY>Primary Cost Category</CATEGORY><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>${S.map(r=>`<COSTCENTREALLOCATIONS.LIST><NAME>${e(r.sku)}</NAME><AMOUNT>-${r.rs.toFixed(2)}</AMOUNT></COSTCENTREALLOCATIONS.LIST>`).join('')}</CATEGORYALLOCATIONS.LIST></ALLLEDGERENTRIES.LIST><ALLLEDGERENTRIES.LIST><LEDGERNAME>Electricity Charges Payable</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>${tot.toFixed(2)}</AMOUNT></ALLLEDGERENTRIES.LIST></VOUCHER></TALLYMESSAGE></REQUESTDATA></IMPORTDATA></BODY></ENVELOPE>`}
+
+/* ---------- 6. upload ---------- */
+function initUpload(){const need=['batch_id','family','weight_kg','t_target','t_charge','t_init','soak_std_min','soak_actual_min','kwh'];
+  $('#loadSample').onclick=()=>{const rows=D.batches.filter(b=>b.period==='baseline');$('#csv').value=need.join(',')+'\n'+rows.map(b=>need.map(k=>b[k]).join(',')).join('\n');$('#upMsg').textContent=`${rows.length} sample rows loaded. Press Fit model.`};
+  $('#file').onchange=async e=>{const f=e.target.files[0];if(f){$('#csv').value=await f.text();$('#upMsg').textContent=`${f.name} loaded. Press Fit model.`}};
+  $('#fitBtn').onclick=()=>{$('#upRes').innerHTML='Fix the data and press Fit model again.';$('#upTab').innerHTML='';const lines=$('#csv').value.trim().split(/\r?\n/);if(lines.length<2){$('#upMsg').textContent='Paste a header row and at least 30 batches.';return}
+    const head=lines[0].split(',').map(s=>s.trim());const miss=need.filter(k=>!head.includes(k));if(miss.length){$('#upMsg').textContent='Missing columns: '+miss.join(', ');return}
+    const rows=lines.slice(1).map(l=>{const v=l.split(',');const o={};head.forEach((h,i)=>o[h]=h==='batch_id'||h==='family'?String(v[i]??'').trim():parseFloat(v[i]));return o}).filter(o=>need.every(k=>k==='batch_id'||k==='family'||isFinite(o[k])));
+    if(rows.length<30){$('#upMsg').textContent=`Only ${rows.length} usable rows; the band needs at least 30 batches.`;return}
+    const fams=[...new Set(rows.map(r=>r.family))];const full={};fams.forEach(f=>{const w=rows.filter(r=>r.family===f).map(r=>r.weight_kg).sort((a,b)=>a-b);full[f]=w[Math.floor(w.length*.95)]||w[w.length-1]});
+    const small=fams.filter(f=>rows.filter(r=>r.family===f).length<8);if(small.length){$('#upMsg').textContent='Families with fewer than 8 batches: '+small.join(', ')+'. Merge them or add data.';return}
+    const M=makeModel(rows,fams,f=>full[f]);const v=rows.map(b=>({b,v:M.verdict(b)}));const cnt={red:0,amber:0,green:0};v.forEach(r=>cnt[r.v.col]++);
+    const over=v.filter(r=>r.v.col==='red').reduce((a,r)=>a+r.v.over,0);const n=fams.length,c=M.coef;
+    $('#upRes').innerHTML=`<div class="kpis"><div class="kpi"><span>Batches</span><b>${rows.length}</b></div><div class="kpi r"><span>Red</span><b>${cnt.red}</b></div><div class="kpi a"><span>Amber</span><b>${cnt.amber}</b></div><div class="kpi g"><span>Green</span><b>${cnt.green}</b></div></div>
+    <p>Residual spread ${M.sigma.toFixed(1)}% (${M.nTrim} outliers trimmed). Reheat ${c[2*n].toFixed(3)} kWh/°C, soak ${c[2*n+1].toFixed(3)} kWh/min. Red batches cost ₹${fmt(over)} over budget at ₹${CFG.tariff}/kWh.</p>
+    <table><thead><tr><th>Family</th><th class="n">Base kWh</th><th class="n">kWh per t·K</th><th class="n">Full load kg</th></tr></thead><tbody>${fams.map((f,i)=>`<tr><td>${esc(f)}</td><td class="n">${c[i].toFixed(1)}</td><td class="n">${c[n+i].toFixed(3)}</td><td class="n">${fmt(full[f])}</td></tr>`).join('')}</tbody></table>`;
+    $('#upTab').innerHTML=`<thead><tr><th>Batch</th><th>Family</th><th class="n">Budget</th><th class="n">Actual</th><th class="n">vs budget</th><th>Verdict</th></tr></thead><tbody>${v.sort((a,b)=>b.v.dev-a.v.dev).slice(0,200).map(({b,v})=>`<tr><td>${esc(b.batch_id)}</td><td>${esc(b.family)}</td><td class="n">${fmt(v.pred,1)}</td><td class="n">${fmt(b.kwh,1)}</td><td class="n">${v.dev>=0?'+':''}${(v.dev*100).toFixed(1)}%</td><td><span class="pill ${v.col}">${v.col}</span> ${esc(v.why)}</td></tr>`).join('')}</tbody>`;
+    $('#upMsg').textContent='Fitted. Sorted with the worst batches first.'}}
+
+/* ---------- 7. payback ---------- */
+function initPayback(){const h=D.results.h3;const ids=['pT','pS','pR','pF','pI','pC','pG','pM'];
+  const reset=()=>{$('#pT').value=3000;$('#pS').value=h.sec_baseline.toFixed(1);$('#pR').value=h.savings_pct.toFixed(2);$('#pF').value=CFG.tariff;$('#pI').value=CFG.install;$('#pC').value=CFG.running;$('#pG').value=CFG.grid;calc()};
+  function calc(){const T=+$('#pT').value,S=+$('#pS').value,R=+$('#pR').value/100,F=+$('#pF').value,I=+$('#pI').value,C=+$('#pC').value,G=+$('#pG').value,share=$('#pM').value==='share';
+    const mwh=T*S*R/1000,gross=mwh*1000*F,net=gross-C,pb=net>0?I/net*12:Infinity;
+    if(share){$('#pOut').textContent='₹0 upfront';$('#pK').innerHTML=[['Plant keeps, per year','₹'+fmt(gross*.5)],['BatchBand fee, per year','₹'+fmt(gross*.5)],['Provider recovers cost in',isFinite(I/(gross*.5-C)*12)&&gross*.5>C?(I/(gross*.5-C)*12).toFixed(1)+' months':'not within term'],['CO₂ avoided',fmt(mwh*G,1)+' t/yr']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');$('#pWork').textContent=`50% of verified savings for 24 months. Saving ${fmt(mwh,1)} MWh × ₹${F} = ₹${fmt(gross)} a year.`;return}
+    $('#pOut').textContent=isFinite(pb)?pb.toFixed(1)+' months':'no payback';
+    $('#pK').innerHTML=[['Energy saved',fmt(mwh,1)+' MWh/yr'],['Gross saving','₹'+fmt(gross)+'/yr'],['Net of running cost','₹'+fmt(net)+'/yr'],['CO₂ avoided',fmt(mwh*G,1)+' t/yr']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+    $('#pWork').textContent=`${fmt(T)} t × ${S} kWh/t × ${(R*100).toFixed(1)}% = ${fmt(mwh,1)} MWh. × ₹${F} = ₹${fmt(gross)}. Minus ₹${fmt(C)} running = ₹${fmt(net)}. ₹${fmt(I)} ÷ ₹${fmt(net)} × 12 = ${isFinite(pb)?pb.toFixed(1):'–'} months.`}
+  ids.forEach(i=>$('#'+i).addEventListener('input',calc));$('#pReset').onclick=reset;reset()}
+
+boot();
+}
+</script>
+</body>
+</html>

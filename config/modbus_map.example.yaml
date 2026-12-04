@@ -1,0 +1,52 @@
+# BatchBand edge agent: point map for one heat-treatment line.
+# Register addresses are deliberately left as TODO. Take them from the
+# EcoStruxure Panel Server Modbus register table for the installed firmware
+# (PowerTag virtual slaves are exposed per wireless device ID) and from the
+# furnace controller's manual. Do not guess addresses on a live plant.
+
+panel_server:
+  host: 192.168.1.50        # PAS800L on the plant LAN
+  port: 502
+  poll_seconds: 60
+
+points:
+  - name: f1_heater_kw
+    device: PowerTag M250 #1      # heater feeder, furnace 1 (~167 A at full power: above the F160's 160 A range)
+    quantity: active_power_total_kw
+    unit_id: TODO
+    register: TODO
+  - name: f1_heater_current_l1_l2_l3
+    device: PowerTag M250 #1
+    quantity: phase_currents_a
+    unit_id: TODO
+    register: TODO
+  - name: f2_heater_kw
+    device: PowerTag M250 #2
+    quantity: active_power_total_kw
+    unit_id: TODO
+    register: TODO
+  - name: aux_kw
+    device: PowerTag M63 #1..3     # quench pump, endo generator, washer
+    quantity: active_power_total_kw
+    unit_id: TODO
+    register: TODO
+  - name: f1_temp_c
+    device: furnace controller (Modbus RTU via Panel Server gateway)
+    quantity: process_value_c
+    unit_id: TODO
+    register: TODO
+  - name: scale_batch_weight_kg
+    device: platform scale RS485 / data port
+    quantity: last_stable_weight_kg
+    unit_id: TODO
+    register: TODO
+  - name: gas_pulse
+    device: Panel Server digital input (gas-fired lines only)
+    quantity: pulse_count
+    litres_per_pulse: TODO
+
+outputs:
+  hooter_relay:
+    device: Modbus relay module
+    unit_id: TODO
+    coil: TODO

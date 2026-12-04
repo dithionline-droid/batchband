@@ -1,0 +1,244 @@
+{
+  "model": {
+    "base_kwh": {
+      "A": 10.24,
+      "B": 12.05,
+      "C": 13.14,
+      "D": 14.87
+    },
+    "load_kwh_per_tK": {
+      "A": 0.3572,
+      "B": 0.3423,
+      "C": 0.3272,
+      "D": 0.3158
+    },
+    "reheat_kwh_per_K": 0.085,
+    "soak_kwh_per_min": 0.4477,
+    "resid_sigma_pct": 2.45,
+    "n_train": 554,
+    "n_trimmed": 34
+  },
+  "h1": {
+    "test40": {
+      "band_red": {
+        "caught": 6,
+        "wasteful": 6,
+        "false_alarms": 0,
+        "flagged": 6,
+        "waste_missed_kwh": 0,
+        "n": 40
+      },
+      "fixed": {
+        "caught": 1,
+        "wasteful": 6,
+        "false_alarms": 0,
+        "flagged": 1,
+        "waste_missed_kwh": 109.1,
+        "n": 40
+      }
+    },
+    "reporting_weeks": {
+      "band_red": {
+        "caught": 27,
+        "wasteful": 82,
+        "false_alarms": 7,
+        "flagged": 34,
+        "waste_missed_kwh": 497.1,
+        "n": 567
+      },
+      "fixed": {
+        "caught": 0,
+        "wasteful": 82,
+        "false_alarms": 8,
+        "flagged": 8,
+        "waste_missed_kwh": 937.2,
+        "n": 567
+      }
+    },
+    "monte_carlo_50_days": {
+      "band_red": {
+        "caught": 297,
+        "wasteful": 300,
+        "recall_pct": 99.0,
+        "false_alarms": 2,
+        "batches": 2000
+      },
+      "fixed": {
+        "caught": 58,
+        "wasteful": 300,
+        "recall_pct": 19.3,
+        "false_alarms": 44,
+        "batches": 2000
+      }
+    }
+  },
+  "h2": {
+    "holds": 8,
+    "kwh_without": 183.2,
+    "kwh_with": 65.2,
+    "kwh_saved": 118.0,
+    "furnace_minutes_recovered": 217.2,
+    "alert_min": 20,
+    "changeovers": 16,
+    "nuisance_hooters": 0,
+    "at_5_min": {
+      "holds": 8,
+      "kwh_without": 183.2,
+      "kwh_with": 31.7,
+      "kwh_saved": 151.5,
+      "furnace_minutes_recovered": 277.7,
+      "alert_min": 5,
+      "changeovers": 16,
+      "nuisance_hooters": 8
+    }
+  },
+  "h3": {
+    "model": {
+      "sec": 452.72,
+      "cv_rmse_pct": 4.0066,
+      "nmbe_pct": -0.0,
+      "rho": -0.3092,
+      "n_days": 24,
+      "line_fit_intercept": -218.309,
+      "line_fit_slope": 474.1196
+    },
+    "fsu_pct": 11.7,
+    "savings_pct_plusminus": 1.07,
+    "sec_baseline": 452.7,
+    "sec_reporting": 411.3,
+    "sec_adjusted_baseline": 452.7,
+    "savings_kwh": 9971.0,
+    "savings_pct": 9.15,
+    "sec_change_pct": -9.15,
+    "weekly": [
+      {
+        "week": 1,
+        "period": "baseline",
+        "sec": 453.3,
+        "good_tonnes": 62.11,
+        "kwh": 28155.0
+      },
+      {
+        "week": 2,
+        "period": "baseline",
+        "sec": 446.6,
+        "good_tonnes": 61.05,
+        "kwh": 27265.0
+      },
+      {
+        "week": 3,
+        "period": "baseline",
+        "sec": 456.2,
+        "good_tonnes": 60.91,
+        "kwh": 27787.0
+      },
+      {
+        "week": 4,
+        "period": "baseline",
+        "sec": 454.7,
+        "good_tonnes": 60.77,
+        "kwh": 27635.0
+      },
+      {
+        "week": 5,
+        "period": "reporting",
+        "sec": 418.4,
+        "good_tonnes": 59.85,
+        "kwh": 25040.0
+      },
+      {
+        "week": 6,
+        "period": "reporting",
+        "sec": 407.5,
+        "good_tonnes": 58.53,
+        "kwh": 23851.0
+      },
+      {
+        "week": 7,
+        "period": "reporting",
+        "sec": 410.4,
+        "good_tonnes": 60.02,
+        "kwh": 24632.0
+      },
+      {
+        "week": 8,
+        "period": "reporting",
+        "sec": 409.1,
+        "good_tonnes": 62.43,
+        "kwh": 25538.0
+      }
+    ],
+    "guardrails": {
+      "reject_pct": {
+        "baseline": 1.04,
+        "reporting": 1.11
+      },
+      "good_t_per_day": {
+        "baseline": 10.2,
+        "reporting": 10.03
+      },
+      "soak_below_std": {
+        "baseline": 0,
+        "reporting": 0
+      }
+    },
+    "guardrails_ok": true,
+    "buckets": {
+      "idle_kwh": {
+        "baseline_per_t": 30.2,
+        "reporting_per_t": 12.1
+      },
+      "aux_kwh": {
+        "baseline_per_t": 21.7,
+        "reporting_per_t": 17.8
+      },
+      "batch_kwh": {
+        "baseline_per_t": 400.8,
+        "reporting_per_t": 381.4
+      }
+    },
+    "drivers": {
+      "idle_holds": {
+        "baseline_per_day": 9.92,
+        "reporting_per_day": 9.75
+      },
+      "cold_starts": {
+        "baseline_per_day": 3.88,
+        "reporting_per_day": 2.92
+      },
+      "oversoak_min": {
+        "baseline_per_day": 404.62,
+        "reporting_per_day": 117.38
+      },
+      "underloaded": {
+        "baseline_per_day": 4.42,
+        "reporting_per_day": 2.92
+      },
+      "batches": {
+        "baseline_per_day": 24.5,
+        "reporting_per_day": 23.62
+      }
+    }
+  },
+  "h4": {
+    "f1_phase_imbalance_alert": {
+      "day": 51,
+      "week": 9,
+      "value": 5.25
+    },
+    "f2_holding_drift_alert": {
+      "day": 57,
+      "week": 10,
+      "value": 5.67
+    },
+    "f1_healthy_imbalance_pct": 0.87
+  },
+  "economics": {
+    "baseline_mwh": 1358.1,
+    "saved_mwh": 124.3,
+    "gross_rs": 745597,
+    "net_rs": 643597,
+    "payback_months": 7.1,
+    "tco2_avoided": 83.9
+  }
+}

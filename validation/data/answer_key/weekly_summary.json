@@ -1,0 +1,165 @@
+{
+  "seed": 20261121,
+  "weeks": [
+    {
+      "week": 1,
+      "kWh": 22318.73,
+      "goodTonnes": 50.18300000000001,
+      "batches": 84,
+      "secKWhPerT": 444.74682661459053,
+      "plantedWasteKWh": {
+        "week": 1,
+        "total": 2023.5899205279786,
+        "idle_hold": 1266.0099205279785,
+        "over_soak": 316.30000000000007,
+        "underload": 176.61,
+        "door_open_long": 91.42,
+        "aux_left_on": 173.25,
+        "left_hot_weekend": 0,
+        "heater_fault": 0,
+        "insulation_wear": 0,
+        "pump_wear": 0
+      }
+    },
+    {
+      "week": 2,
+      "kWh": 22310.62,
+      "goodTonnes": 51.78799999999998,
+      "batches": 87,
+      "secKWhPerT": 430.8067505985944,
+      "plantedWasteKWh": {
+        "week": 2,
+        "total": 1741.0739647958387,
+        "idle_hold": 1209.7439647958383,
+        "over_soak": 291.2799999999999,
+        "underload": 133.58,
+        "door_open_long": 106.47,
+        "aux_left_on": 0,
+        "left_hot_weekend": 0,
+        "heater_fault": 0,
+        "insulation_wear": 0,
+        "pump_wear": 0
+      }
+    },
+    {
+      "week": 3,
+      "kWh": 22931.510000000002,
+      "goodTonnes": 50.39099999999999,
+      "batches": 85,
+      "secKWhPerT": 455.0715405528766,
+      "plantedWasteKWh": {
+        "week": 3,
+        "total": 2320.8579082284373,
+        "idle_hold": 1230.121387525874,
+        "over_soak": 296.89,
+        "underload": 228.57000000000002,
+        "door_open_long": 122.94,
+        "aux_left_on": 171.69,
+        "left_hot_weekend": 242.77652070256391,
+        "heater_fault": 0,
+        "insulation_wear": 27.87,
+        "pump_wear": 0
+      }
+    },
+    {
+      "week": 4,
+      "kWh": 21958.449999999997,
+      "goodTonnes": 48.97600000000001,
+      "batches": 86,
+      "secKWhPerT": 448.3512332571053,
+      "plantedWasteKWh": {
+        "week": 4,
+        "total": 2376.996339073901,
+        "idle_hold": 1521.5263390739012,
+        "over_soak": 243.11,
+        "underload": 228.43999999999997,
+        "door_open_long": 121.9,
+        "aux_left_on": 169.96,
+        "left_hot_weekend": 0,
+        "heater_fault": 0,
+        "insulation_wear": 85.39,
+        "pump_wear": 6.67
+      }
+    },
+    {
+      "week": 5,
+      "kWh": 22620.779999999995,
+      "goodTonnes": 52.154999999999994,
+      "batches": 87,
+      "secKWhPerT": 433.7221742881794,
+      "plantedWasteKWh": {
+        "week": 5,
+        "total": 2021.3261584432403,
+        "idle_hold": 1330.5861584432403,
+        "over_soak": 302.75,
+        "underload": 101.82,
+        "door_open_long": 110.02000000000001,
+        "aux_left_on": 0,
+        "left_hot_weekend": 0,
+        "heater_fault": 0,
+        "insulation_wear": 159.73,
+        "pump_wear": 16.42
+      }
+    },
+    {
+      "week": 6,
+      "kWh": 22582.069999999996,
+      "goodTonnes": 50.473,
+      "batches": 84,
+      "secKWhPerT": 447.4089116953618,
+      "plantedWasteKWh": {
+        "week": 6,
+        "total": 2604.671684620625,
+        "idle_hold": 1439.8316846206258,
+        "over_soak": 270.5,
+        "underload": 135.75,
+        "door_open_long": 151.18,
+        "aux_left_on": 339.5,
+        "left_hot_weekend": 0,
+        "heater_fault": 14.13,
+        "insulation_wear": 221.43,
+        "pump_wear": 32.35
+      }
+    },
+    {
+      "week": 7,
+      "kWh": 22342.640000000007,
+      "goodTonnes": 46.757000000000005,
+      "batches": 83,
+      "secKWhPerT": 477.84588403875364,
+      "plantedWasteKWh": {
+        "week": 7,
+        "total": 2529.2762620061576,
+        "idle_hold": 1666.4862620061567,
+        "over_soak": 199.04999999999998,
+        "underload": 116.36000000000001,
+        "door_open_long": 17.82,
+        "aux_left_on": 170.32,
+        "left_hot_weekend": 0,
+        "heater_fault": 40.60999999999999,
+        "insulation_wear": 279.36,
+        "pump_wear": 39.27
+      }
+    },
+    {
+      "week": 8,
+      "kWh": 22724.85,
+      "goodTonnes": 49.24400000000002,
+      "batches": 85,
+      "secKWhPerT": 461.474494354642,
+      "plantedWasteKWh": {
+        "week": 8,
+        "total": 2203.9868572065843,
+        "idle_hold": 1359.8668572065849,
+        "over_soak": 233.95000000000005,
+        "underload": 66.28,
+        "door_open_long": 62.01,
+        "aux_left_on": 0,
+        "left_hot_weekend": 0,
+        "heater_fault": 85.01000000000002,
+        "insulation_wear": 348.36,
+        "pump_wear": 48.51
+      }
+    }
+  ]
+}

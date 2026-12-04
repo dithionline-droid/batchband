@@ -1,0 +1,11 @@
+{
+  "name": "batchband-prototype",
+  "version": "0.1.0",
+  "description": "BatchBand prototype: a fake heat-treatment plant and the BatchBand energy-budget engine",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "export-data": "node tools/export-data.mjs"
+  },
+  "license": "MIT"
+}
